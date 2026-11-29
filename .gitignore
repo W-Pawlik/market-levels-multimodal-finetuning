@@ -1,12 +1,19 @@
 # Dane źródłowe i pochodne pozostają lokalne.
 /data/*/**
 !/data/*/.gitkeep
-/results/*/**
-!/results/*/.gitkeep
+/results/**
+!/results/**/
+!/results/**/.gitkeep
 
 # Lokalne wykresy pochodne danych i dowody weryfikacji pracy.
 /docs/thesis/figures*/
 /docs/thesis/verification/
+/docs/thesis/listings/
+/docs/vlm/final45/
+/docs/vlm/final46b/
+
+# Lokalne ustawienia edytora.
+/.vscode/
 
 # Wagi, adaptery, checkpointy, logi i pliki częściowe.
 *.pt
