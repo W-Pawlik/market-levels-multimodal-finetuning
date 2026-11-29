@@ -1,4 +1,4 @@
-# Publikacja katalogów przy blokadach Windows — 2026-11-06
+# Publikacja katalogów przy blokadach Windows: 2026-11-06
 
 Poprzednia obsługa blokad dotyczyła sprzątania katalogu roboczego, natomiast
 `stage.rename(final)` w obu pipeline'ach wykonywało się jednokrotnie.
@@ -74,7 +74,7 @@ Sprawdzono --help obu CLI i natywną próbę PowerShell w temp: 4 serie
 bridge_volatility na seedzie 20261211 i dwa raporty, bez ponownej kalibracji.
 Ukończony przez autora SmokeTest 32 serii pozostał bez zmian.
 
-## Końcowy eksperyment — uruchamia wyłącznie autor
+## Końcowy eksperyment: uruchamia wyłącznie autor
 
 Nie ma potrzeby powtarzania ukończonego SmokeTestu. Po przeglądzie poprawki:
 

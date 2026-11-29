@@ -1,4 +1,4 @@
-"""datasets / workflows / planning."""
+"""Planowanie okien, liczebności i źródeł zbioru."""
 from __future__ import annotations
 
 import json

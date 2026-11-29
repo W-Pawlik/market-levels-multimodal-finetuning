@@ -1,4 +1,4 @@
-"""data_processing / synthetic / reporting / comparison."""
+"""Podsumowanie porównania rzeczywistych i syntetycznych OHLC."""
 from __future__ import annotations
 
 import json
@@ -6,7 +6,7 @@ import json
 
 def comparison_summary(report: dict) -> str:
     """Zwięzła tabela do terminala i udostępnienia autorowi pracy."""
-    lines = [f"# {report['symbol']} — opisowe porównanie z treningiem",
+    lines = [f"# {report['symbol']}: opisowe porównanie z treningiem",
              f"Porównanie: {report['comparison_id']}; podział: {report['split']['split_id']}",
              f"Generator: {report['synthetic_source'].get('generator_version', '1.0.0')}; wariant: {report['synthetic_source'].get('variant', 'v1')}; seed: {report['synthetic_source'].get('master_seed', 'brak w starszym raporcie')}",
              f"Okna rzeczywiste: {report['real']['window_count']}; syntetyczne: {report['synthetic']['window_count']}",

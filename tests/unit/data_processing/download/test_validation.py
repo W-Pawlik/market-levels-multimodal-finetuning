@@ -32,7 +32,7 @@ class ParsingTests(unittest.TestCase):
                 out = StringIO()
                 writer = csv.writer(out)
                 writer.writerow(row(1735689600000000))  # 00:00
-                writer.writerow(row(1735718400000000))  # 08:00 — brakuje 04:00
+                writer.writerow(row(1735718400000000))  # 08:00, brakuje 04:00
                 z.writestr("BTCUSDT-4h-2025-01.csv", out.getvalue())
             data = read_spot_klines_zip(path)
             verify_archive_period(data, "2025-01")

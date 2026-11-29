@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / calibration / objectives."""
+"""Funkcje celu kalibracji i dostrajania zmienności."""
 from __future__ import annotations
 
 import math

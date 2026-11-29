@@ -1,4 +1,4 @@
-# Nowe seedy — gotowe polecenia PowerShell
+# Nowe seedy: gotowe polecenia PowerShell
 
 Wykonuj w katalogu projektu. Skrypt wywołany pełną ścieżką działa także z innego
 katalogu. Wymaga pełnych źródeł, istniejącej instalacji editable, danych i profili
@@ -26,7 +26,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_refinement
 Zapisz wypisaną ścieżkę katalogu. Przejrzyj raporty techniczne BTC/ETH w summary/.
 Nie traktuj ich jako wyniku porównania 60-przykładowego.
 
-## Pełna nowa próba — osobne świadome uruchomienie autora
+## Pełna nowa próba: osobne świadome uruchomienie autora
 
 Poniższy krok nie został wykonany podczas implementacji. Wygeneruje **960 serii**
 na seedach 20261201/20261211. Nie wymaga i nie wykonuje kalibracji.

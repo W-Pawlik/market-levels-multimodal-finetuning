@@ -1,4 +1,4 @@
-# Raport końcowy dostrajania Qwen3-VL — etapy 4.1–4.4
+# Raport końcowy dostrajania Qwen3-VL: etapy 4.1–4.4
 
 Etap 4.5, data dokumentacji: 2026-11-11. Status: eksperymenty zamknięte,
 wybór lokalnego adaptera utrwalony; końcowej oceny testowej nie wykonano.
@@ -423,7 +423,7 @@ ani nie zatwierdza ewaluacji testowej. Nie podaje wyników testowych.
 
 ## 20. Wykaz źródeł danych, konfiguracji, logów i załączników
 
-- `AGENTS.md`, `.ai/`, `docs/ARCHITECTURE.md`; raporty 3.5 części 1/2,
+- `docs/ARCHITECTURE.md`; raporty 3.5 części 1/2,
   4.1 części 1/2, 4.2, przygotowania 4.3 i 4.4, instrukcje PowerShell 4.2–4.4.
 - `docs/labeling/RAPORT_3_4.md`, `docs/datasets/FORMAT.md`,
   `docs/evaluation/PROTOKOL_3_6.md`, kod protokołu i instrukcji `pl-sr-v1`.

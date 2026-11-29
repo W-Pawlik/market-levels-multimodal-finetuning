@@ -1,4 +1,4 @@
-# Etap 4.4, część 1 — przygotowanie dodatkowej epoki
+# Etap 4.4, część 1: przygotowanie dodatkowej epoki
 
 Data: 2026-11-11. **Właściwego treningu Qwen, pierwszych 25 kroków, preflight GPU
 ani walidacji GPU nie uruchomiono.** Gotowe są kod, konfiguracja, kontrole CPU
@@ -254,7 +254,7 @@ Zmiany tego zadania:
 - Nowe `tests/unit/modeling/test_extra_epoch.py` i
   `tests/checks/check_vlm44_initialization.py`.
 - Ten raport, instrukcja `INSTRUKCJA_POWERSHELL_4_4.md` oraz aktualizacja
-  `.ai/CURRENT_STATE.md`, `.ai/WORKFLOW.md`, `docs/ARCHITECTURE.md`.
+  `docs/ARCHITECTURE.md`.
 - Nowy lokalny katalog dowodów i mały handoff. Wcześniejsze zmiany working tree
   pozostały; nie zastąpiono ich ani nie cofnięto.
 

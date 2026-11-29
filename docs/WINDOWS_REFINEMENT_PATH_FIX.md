@@ -60,5 +60,5 @@ testy skryptu oraz regresje generatora i audytu pozostają aktywne.
 Pełny log i wynik małej próby PowerShell są w handoffie.
 Pełny zestaw: **136 testów OK**, bez pominięć, 41.397 s (Windows, CPython 3.13.15).
 Natywny PowerShell: CheckOnly, 8 serii w temp, wznowienie i odmowa zbyt długiego
-outputu bez tworzenia katalogu — OK. Testy nie polegają na ustawieniu long paths hosta.
+outputu bez tworzenia katalogu: OK. Testy nie polegają na ustawieniu long paths hosta.
 Nie wykonywano ponownej kalibracji ani pełnego porównania 720 serii.

@@ -1,4 +1,4 @@
-# Binance Vision — źródło i warunki korzystania
+# Binance Vision: źródło i warunki korzystania
 
 Weryfikacja dokumentacji: 2026-11-02. NOTATKA TECHNICZNA, nie opinia prawna.
 

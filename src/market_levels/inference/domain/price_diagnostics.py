@@ -36,7 +36,7 @@ def diagnostic_scores(references, predictions, closes):
         counts['wrong_side_fraction_of_generated'] = ratio(counts['wrong_side_levels'], counts['generated_levels'])
         counts['empty_list_fraction_of_valid'] = ratio(counts['empty_lists'], counts['valid_responses'])
     removed = sum(r['fence_removed'] for r in details)
-    return {'label': 'DIAGNOSTYKA TRAFNOŚCI CEN — NIE OFICJALNY WYNIK',
+    return {'label': 'DIAGNOSTYKA TRAFNOŚCI CEN: NIE OFICJALNY WYNIK',
             'metrics': aggregate(rows), 'fence_removed_count': removed,
             'fence_removed_fraction': ratio(removed, len(rows)), 'details': details,
             'close_side_diagnostics': wrong,

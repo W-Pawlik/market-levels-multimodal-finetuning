@@ -1,4 +1,4 @@
-"""labeling / io / overlays."""
+"""Rysowanie poziomów wsparcia i oporu na wykresie."""
 from __future__ import annotations
 
 from io import BytesIO

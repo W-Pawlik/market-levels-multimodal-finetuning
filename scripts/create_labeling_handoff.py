@@ -16,14 +16,14 @@ def main():
     if output.exists() or checksum.exists():
         raise FileExistsError('Odmowa nadpisania paczki lub sumy kontrolnej')
     paths = []
-    for name in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts', '.ai',
+    for name in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts',
                  'results/diagnostics/dc-20261106-c/pilot', 'results/diagnostics/sr-20261106-a'):
         directory = root/name
         if not directory.is_dir():
             raise FileNotFoundError(directory)
         paths.extend(p for p in directory.rglob('*') if p.is_file()
                      and '__pycache__' not in p.parts and p.suffix not in ('.pyc', '.pyo'))
-    paths.extend(root/name for name in ('AGENTS.md', 'README.md', 'LICENSE', 'pyproject.toml', '.gitignore'))
+    paths.extend(root/name for name in ('README.md', 'LICENSE', 'pyproject.toml', '.gitignore'))
     payloads = {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(set(paths))}
     inventory = {name: hashlib.sha256(payload).hexdigest() for name, payload in payloads.items()}
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / seeds."""
+"""Deterministyczne ziarna losowania przykładów."""
 from __future__ import annotations
 
 import hashlib

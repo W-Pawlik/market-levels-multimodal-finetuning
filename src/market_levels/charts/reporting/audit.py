@@ -1,4 +1,4 @@
-"""charts / reporting / audit."""
+"""Raport Markdown z audytu różnorodności danych."""
 from __future__ import annotations
 
 
@@ -35,5 +35,5 @@ def _audit_markdown(report: dict) -> str:
               "", "## Ograniczenia i dobór próbek", "", *[f"- {finding}" for finding in report["findings"]],
               "", "Rekomendacja: przyszły dobór kontrolować osobno po symbolu, rzeczywistej zmienności, kierunkowości i pełnych sekwencjach faz. Obejrzeć skrajności i przypadki niezgodności deklaracji z ceną. Zachować rozdział pochodzenia w metadanych, kontrolować duplikaty oraz nakładanie okien. Nie ustalono nowych wag, limitów ani parametrów generatora.",
               "", "## Przykłady do obejrzenia", "", "Poniższe ID pochodzą z rzeczywiście wyrenderowanego pilotażu. Pełne metryki i mapowanie PNG → CSV: pilot/manifest.json.", ""]
-    lines += [f"- `{r['png']}` — {r['symbol']}, {r['source']}, `{r['id']}`; {', '.join(r['selection_tags'])}." for r in report["pilot"]["images"]]
+    lines += [f"- `{r['png']}`: {r['symbol']}, {r['source']}, `{r['id']}`; {', '.join(r['selection_tags'])}." for r in report["pilot"]["images"]]
     return "\n".join(lines)+"\n"

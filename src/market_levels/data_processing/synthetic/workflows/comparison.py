@@ -1,4 +1,4 @@
-"""data_processing / synthetic / workflows / comparison."""
+"""Porównanie zapisanych syntetyków z rzeczywistymi oknami treningowymi."""
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,4 @@
-"""data_processing / synthetic / workflows / generation."""
+"""Generowanie i zapis partii syntetycznych OHLC."""
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,4 @@
-"""datasets / workflows / production."""
+"""Budowa obrazów, etykiet i plików podziału zbioru."""
 from __future__ import annotations
 
 import json

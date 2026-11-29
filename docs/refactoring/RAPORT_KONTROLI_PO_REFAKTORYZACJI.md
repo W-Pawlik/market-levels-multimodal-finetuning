@@ -280,13 +280,13 @@ harnessu, a nie aplikacji; końcowe porównania powtórzono po korekcie, bez zmi
 
 Nie weryfikowano rzeczywistego HTTP/fallbacku na serwerze (testy offline i mocki),
 innych systemów lub wersji Pythona, GPU/CUDA, zachowania po realnej utracie
-zasilania ani jakości przyszłego modelu. Istniejące ograniczenia opisane w .ai
+zasilania ani jakości przyszłego modelu. Istniejące ograniczenia opisane w dokumentacji projektu
 nie zostały przy okazji zmienione. Niezależna kontrola na CPython 3.13.5 z zadania
 autora jest wynikiem historycznym, nie wykonaniem tej sesji. Jej odchylenia
 liczbowe nie wymagały tutaj zmiany tolerancji: oryginalne Windows/3.13.15
 przeszło kontrolę danych i dokładne porównania.
 
-## Usunięte ścieżki modułów — informacja dla użytkowników API
+## Usunięte ścieżki modułów: informacja dla użytkowników API
 
 Są to przeniesione wewnętrzne moduły, nie usunięte algorytmy. Odpowiedniki
 definicji wskazuje [SYMBOL_MAP.json](SYMBOL_MAP.json).

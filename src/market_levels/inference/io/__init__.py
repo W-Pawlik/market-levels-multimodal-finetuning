@@ -1,1 +1,1 @@
-"""Read-only pilot data and lossless response files."""
+"""Wejścia obrazowe, zapis odpowiedzi i stan sesji inferencji."""

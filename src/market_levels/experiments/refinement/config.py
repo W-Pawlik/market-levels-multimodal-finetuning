@@ -1,4 +1,4 @@
-"""experiments / refinement / config."""
+"""Grupy porównawcze, ziarna losowania i limity ścieżek Windows."""
 from __future__ import annotations
 
 

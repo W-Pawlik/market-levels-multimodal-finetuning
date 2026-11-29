@@ -1,4 +1,4 @@
-"""labeling / reporting / pilot."""
+"""Statystyki i raport etykietowania pilotażu."""
 from __future__ import annotations
 
 import json

@@ -1,4 +1,4 @@
-"""charts / workflows / audit."""
+"""Audyt istniejących partii syntetycznych i wybór okien pilotażu."""
 from __future__ import annotations
 
 import hashlib

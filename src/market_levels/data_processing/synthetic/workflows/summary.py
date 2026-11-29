@@ -1,4 +1,4 @@
-"""data_processing / synthetic / workflows / summary."""
+"""Zestawienie raportów wariantów z tą samą referencją rzeczywistą."""
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / regimes."""
+"""Losowanie sekwencji reżimów i ich długości."""
 from __future__ import annotations
 
 import random

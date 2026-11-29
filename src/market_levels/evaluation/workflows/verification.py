@@ -1,4 +1,4 @@
-"""evaluation / workflows / verification."""
+"""Odczyt i sprawdzanie integralności raportów ewaluacji."""
 from __future__ import annotations
 
 from pathlib import Path

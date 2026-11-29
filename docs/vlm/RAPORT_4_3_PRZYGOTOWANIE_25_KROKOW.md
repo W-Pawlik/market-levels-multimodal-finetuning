@@ -1,4 +1,4 @@
-# Etap 4.3, część 1 — przygotowanie pierwszych 25 kroków
+# Etap 4.3, część 1: przygotowanie pierwszych 25 kroków
 
 Data: 2026-11-10. **Nie uruchomiono właściwego treningu Qwen, kroków 1–25,
 preflight GPU, dodatkowego QLoRA ani walidacji/inferencji.** Pierwszy odcinek
@@ -73,7 +73,7 @@ Analiza `run_vlm_training.ps1`, CLI, `pipeline.py` i `domain/schedule.py`:
 - Scheduler powstaje od razu na 350 kroków; StopAfter nie trafia do jego
   obliczeń. Wartość mnożnika po 25 wynosi 325/332, nie zero.
 - Wznowienie z 25 odtwarza kursor 100 i zaczyna globalny krok 26. Do 175
-  pozostaje 150 kroków. Po 175 przetworzono 698 przykładów; po 350 — 1396.
+  pozostaje 150 kroków. Po 175 przetworzono 698 przykładów; po 350 przetworzono 1396.
   Końcowa grupa każdej epoki ma dwa przykłady, bez odrzucania ogona.
 - Po 350 status to `complete`; końcową walidację trzeba uruchomić później
   ręcznie. Nie przygotowano automatycznego wznowienia ani walidacji.
@@ -81,7 +81,7 @@ Analiza `run_vlm_training.ps1`, CLI, `pipeline.py` i `domain/schedule.py`:
 Test na atrapach wykonał segmenty 25, 1, do 175 i do 350 oraz porównał wszystkie
 grupy z przebiegiem bez przerw procesowych; kolejność była zgodna, ustawienia
 pozostały identyczne. Wcześniejszy STOP, presja RAM/commit lub błąd mogą zakończyć
-proces przed 25 — taki wynik nie zalicza pierwszego odcinka.
+proces przed 25. Taki wynik nie zalicza pierwszego odcinka.
 
 ## Checkpoint, wznowienie i STOP
 
@@ -188,12 +188,12 @@ commitu ani push. Początkowy working tree był czysty.
 
 Zmiany w repozytorium:
 
-- `configs/vlm/training-approved-local.json` — rozwinięta, zatwierdzona kopia.
-- `tests/unit/modeling/test_training_segments.py` — pięć testów segmentów,
+- `configs/vlm/training-approved-local.json`: rozwinięta, zatwierdzona kopia.
+- `tests/unit/modeling/test_training_segments.py`: pięć testów segmentów,
   konfiguracji, blokady, kodów wyjścia i pomiarów w logach.
-- `tests/checks/check_vlm43_resume.py` — osobny pełny test CPU zapisu/wznowienia.
+- `tests/checks/check_vlm43_resume.py`: osobny pełny test CPU zapisu/wznowienia.
 - Ten raport i `docs/vlm/INSTRUKCJA_POWERSHELL_4_3_CZ1.md`.
-- `.ai/CURRENT_STATE.md`, `.ai/WORKFLOW.md`, `docs/ARCHITECTURE.md` — aktualny
+- `docs/ARCHITECTURE.md`: aktualny
   stan zatwierdzenia i odnośnik do instrukcji; historyczne raporty zachowano.
 - Lokalne dowody pod `results/vlm43-preparation-20261110-a/` i mały handoff.
 

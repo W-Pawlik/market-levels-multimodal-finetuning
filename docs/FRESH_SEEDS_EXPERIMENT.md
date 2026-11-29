@@ -1,4 +1,4 @@
-# Oddzielna kontrola stabilności OHLC — 2026-11-06
+# Oddzielna kontrola stabilności OHLC: 2026-11-06
 
 Przygotowano `scripts/run_refinement_fresh_seeds.ps1` dla seedów **20261201,
 20261211**. Przed rozpoczęciem pracy nie występowały w lokalnych manifestach.

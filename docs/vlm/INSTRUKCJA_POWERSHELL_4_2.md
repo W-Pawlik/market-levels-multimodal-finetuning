@@ -1,6 +1,6 @@
-# Etap 4.2 — uruchamianie z PowerShell
+# Etap 4.2: uruchamianie z PowerShell
 
-Pipeline korzysta z lokalnego Pythona VLM, bez IDE, notebooka, serwera ani Codexa.
+Pipeline korzysta z lokalnego Pythona VLM uruchamianego w terminalu.
 Pełny trening pozostaje zablokowany w dostarczonej konfiguracji. Parametry etapu
 4.3 są propozycją do zatwierdzenia, nie wynikiem zakończonego eksperymentu.
 
@@ -105,7 +105,7 @@ Wznowienie wymaga tej samej efektywnej konfiguracji, danych, rewizji, procesora
 i środowiska bibliotek. `--stop-after` ogranicza tylko bieżący proces, więc nie
 zmienia planu eksperymentu. Zmiana `max_steps`, LR lub epok unieważnia zgodność.
 
-## Przyszły pełny trening — NIE DO WYKONANIA W ETAPIE 4.2
+## Przyszły pełny trening: NIE DO WYKONANIA W ETAPIE 4.2
 
 Najpierw autor zatwierdza plan i regułę rankingu opisaną w raporcie. Następnie
 tworzy kopię pełnej konfiguracji przez `read_configuration`, ustawia w niej
@@ -117,7 +117,7 @@ lokalizacji pliku. Przykład utworzenia kopii po zatwierdzeniu:
 & $pythonVlm -c "import json; from pathlib import Path; from market_levels.shared.configuration import read_configuration; c=read_configuration(Path('configs/vlm/training.json')); c['pipeline']['full_approved']=True; Path('configs/vlm/training-approved-local.json').open('x', encoding='utf-8').write(json.dumps(c, ensure_ascii=False, indent=2))"
 ```
 
-Zapisz pracę, zamknij VS Code i Codexa, pozostaw zwykły PowerShell w katalogu
+Zapisz pracę, zamknij edytor i zbędne aplikacje, pozostaw PowerShell w katalogu
 projektu. Zamknij zbędne aplikacje GPU i wykonaj ponownie preflight. Dopiero
 w osobno zatwierdzonym etapie:
 

@@ -4,15 +4,13 @@ Generowanie v1/v2, profile, kalibracja, refinement i diagnostyka.
 
 [Architektura i reguły zależności](../../../../docs/ARCHITECTURE.md).
 
-Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuje pliki, reporting składa raporty, a config zawiera ustawienia. W core i shared podział odpowiada wspólnym odpowiedzialnościom bibliotecznym.
-
 | Moduł | Definicje i punkty wejścia |
 | --- | --- |
 | [config/calibration.py](config/calibration.py) | `CalibrationV2Settings`, `load_calibration_v2_settings` |
 | [config/generation.py](config/generation.py) | `SyntheticSettings`, `load_synthetic_settings` |
 | [config/refinement.py](config/refinement.py) | `RefinementSettings`, `load_refinement_settings` |
 | [config/regimes.py](config/regimes.py) | `RegimeSettings` |
-| [domain/calibration/candidates.py](domain/calibration/candidates.py) |  |
+| [domain/calibration/candidates.py](domain/calibration/candidates.py) | Kandydaci parametrów do kalibracji v2 |
 | [domain/calibration/features.py](domain/calibration/features.py) | `calibration_features`, `training_volatility_diagnostics` |
 | [domain/calibration/objectives.py](domain/calibration/objectives.py) | `objective`, `error_scale`, `refinement_objective` |
 | [domain/diagnostics.py](domain/diagnostics.py) | `tail_diagnostics`, `lag1_absolute_correlation`, `aggregate_windows`, `statistical_differences`, `metric_values`, `refinement_review` |
@@ -38,4 +36,4 @@ Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuj
 | [workflows/refinement.py](workflows/refinement.py) | `refine_v2_volatility` |
 | [workflows/summary.py](workflows/summary.py) | `build_variant_summary` |
 
-Testy z katalogu projektu: `.\.venv\Scripts\python.exe -m unittest discover -s tests`. Jednostkowe i integracyjne przypadki są pogrupowane według tych samych obszarów; wspólne fixture znajdują się w tests/support.
+Testy: `tests/unit/` i `tests/integration/`; wspólne dane pomocnicze: `tests/support/`.

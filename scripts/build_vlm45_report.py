@@ -31,7 +31,7 @@ def write(p,v):
 
 
 def fmt(x):
-    return '—' if x is None else f'{x:.10f}' if not isinstance(x,(int,str)) else str(x)
+    return 'brak danych' if x is None else f'{x:.10f}' if not isinstance(x,(int,str)) else str(x)
 
 
 def table(headers,rows):
@@ -138,7 +138,7 @@ def main():
             for side,color,style in [('supports','#1565c0','--'),('resistances','#ef6c00',':')]:
                 for price in r[key][side]: ax.axhline(float(price),color=color,linestyle=style,linewidth=.9)
             ax.set_title(title);ax.set_xlabel('Pozycja świecy 0–119');ax.tick_params(labelsize=8)
-        axes[0].set_ylabel('USDT');fig.suptitle(f"{r['symbol']} / {r['id']} — S: niebieski, R: pomarańczowy")
+        axes[0].set_ylabel('USDT');fig.suptitle(f"{r['symbol']} / {r['id']}: S: niebieski, R: pomarańczowy")
         fig.tight_layout();savefig(f'case_{i:02d}.png')
     # Tables are assembled from evaluator output, with no manually copied rounded inputs.
     main_table=table(['Metryka','Krok 175','Krok 350','Dodatkowe 175'],[[k,*[r[k] for r in overall]] for k in
@@ -171,7 +171,7 @@ def main():
         ['Gradient clipping / checkpointing','1.0 / use_reentrant=False','bez zmian'],['Sekwencja / obraz','limit 2048 / 1024×768, 768 tokenów obrazu','bez zmian'],
         ['Attention / urządzenie','SDPA / cuda:0; brak jawnego offloadu','bez zmian']])
     delta=overall[2]['micro_f1']-overall[1]['micro_f1']
-    report=f'''# Raport końcowy dostrajania Qwen3-VL — etapy 4.1–4.4
+    report=f'''# Raport końcowy dostrajania Qwen3-VL: etapy 4.1–4.4
 
 Etap 4.5, data dokumentacji: 2026-11-11. Status: eksperymenty zamknięte,
 wybór lokalnego adaptera utrwalony; końcowej oceny testowej nie wykonano.
@@ -511,7 +511,7 @@ ani nie zatwierdza ewaluacji testowej. Nie podaje wyników testowych.
 
 ## 20. Wykaz źródeł danych, konfiguracji, logów i załączników
 
-- `AGENTS.md`, `.ai/`, `docs/ARCHITECTURE.md`; raporty 3.5 części 1/2,
+- `docs/ARCHITECTURE.md`; raporty 3.5 części 1/2,
   4.1 części 1/2, 4.2, przygotowania 4.3 i 4.4, instrukcje PowerShell 4.2–4.4.
 - `docs/labeling/RAPORT_3_4.md`, `docs/datasets/FORMAT.md`,
   `docs/evaluation/PROTOKOL_3_6.md`, kod protokołu i instrukcji `pl-sr-v1`.

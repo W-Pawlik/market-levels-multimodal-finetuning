@@ -1,4 +1,4 @@
-# Etap 4.6B — końcowa ewaluacja testowa Qwen3-VL
+# Etap 4.6B: końcowa ewaluacja testowa Qwen3-VL
 
 Data dokumentacji: 2026-11-12 (Europe/Warsaw). Status: końcowa ewaluacja
 zakończona; raport opracowany offline na podstawie istniejących artefaktów.

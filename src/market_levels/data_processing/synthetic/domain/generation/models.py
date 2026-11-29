@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / models."""
+"""Świece i metadane pojedynczego przykładu syntetycznego."""
 from __future__ import annotations
 
 from datetime import datetime

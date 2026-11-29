@@ -1,4 +1,4 @@
-# Etap 4.1, część 1 — audyt i wykonalność lokalnego VLM
+# Etap 4.1, część 1: audyt i wykonalność lokalnego VLM
 
 Data: **2026-11-09**. Przebieg: `vlm-feasibility-20261109-210209`.
 Wyniki: `results/vlm-feasibility-20261109-210209/`.
@@ -248,7 +248,7 @@ nie uruchamia bez zmian tekstowego skryptu treningowego.
 | Obraz | 1024 × 768, 768 tokenów obrazu w każdym przykładzie |
 | Długości całych sekwencji | 885, 915, 903, 884; bez obcinania |
 | Nadzorowane tokeny odpowiedzi | 40, 70, 58, 39; po 845 tokenów prefiksu zamaskowanych -100 |
-| Loss czterech przykładów | 2,183405; 1,459504; 1,549071; 2,084109 — wszystkie skończone |
+| Loss czterech przykładów | 2,183405; 1,459504; 1,549071; 2,084109 (wszystkie skończone) |
 | Gradienty | obecne w 112 tensorach; 56 z niezerowym gradientem; wszystkie skończone |
 | Norma gradientu przed clippingiem | 2,334507 |
 | Zmiana parametrów adaptera | 112 tensorów; największe zmiany `lora_B` około 0,0002 |
@@ -288,7 +288,7 @@ wyciągać wniosku o dużym fizycznym zapasie. Wszystkie parametry miały urząd
 CUDA i nie skonfigurowano CPU offload; nie mierzono jednak osobno potencjalnego
 stronicowania przez WDDM. Nie wykonano dodatkowych kroków po sukcesie.
 
-### Qwen3.5 — wykonalność uczenia bez praktycznego kroku
+### Qwen3.5: wykonalność uczenia bez praktycznego kroku
 
 Nie uruchomiono treningu Qwen3.5. Inference BF16 mieści się w pamięci, ale
 architektura ma naprzemienne warstwy DeltaNet i pełnej uwagi, a lokalny Windows

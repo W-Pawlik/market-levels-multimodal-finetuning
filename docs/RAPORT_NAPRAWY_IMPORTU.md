@@ -68,7 +68,7 @@ nic nie jest automatycznie usuwane ani nadpisywane. W takim przypadku zachować
 wyniki i zbadać przyczynę, ewentualnie rozpocząć osobny nowy przebieg.
 
 Każda próba CLI ma nowy log z pełnym stdout/stderr, zapisywany podczas działania.
-Błąd koordynatora ma osobny error-*.log; preflight — log stderr w katalogu temp,
+Błąd koordynatora ma osobny error-*.log; preflight zapisuje log stderr w katalogu temp,
 którego ścieżkę wskazuje PowerShell. PowerShell 5.1 nie przerywa przechwytywania
 tracebacku na pierwszym NativeCommandError. Kod zakończenia jest zawsze sprawdzany.
 

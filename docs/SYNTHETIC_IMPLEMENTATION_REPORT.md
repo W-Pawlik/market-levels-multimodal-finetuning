@@ -31,8 +31,6 @@ Nie zmieniono istniejących funkcji zapisu, walidacji, pobierania ani starego CL
 `+` oznacza nowy plik, `~` zmodyfikowany.
 
 ```text
-~ .ai/CURRENT_STATE.md
-~ .ai/WORKFLOW.md
 ~ README.md
 ~ configs/experiment.json
 ~ pyproject.toml

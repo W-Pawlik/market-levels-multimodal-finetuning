@@ -1,4 +1,4 @@
-# Etap 4.1, część 2 — stabilność QLoRA i walidacja modelu bazowego
+# Etap 4.1, część 2: stabilność QLoRA i walidacja modelu bazowego
 
 Data wykonania: 2026-11-10. Model zatwierdzony przez autora:
 **Qwen/Qwen3-VL-2B-Instruct**, rewizja
@@ -115,8 +115,8 @@ Nieudany przebieg zachowano w `reload-attempt-a/` i `reload.log`.
 ## C. Pełna walidacja bazowego modelu
 
 Przed uruchomieniem ustalono role wariantów w `preflight/roles.json`:
-**BF16 — pomocniczy wynik checkpointu w wyższej precyzji**;
-**NF4 bez adaptera — główny punkt odniesienia dla przyszłego NF4 + adapter**.
+**BF16: pomocniczy wynik checkpointu w wyższej precyzji**;
+**NF4 bez adaptera: główny punkt odniesienia dla przyszłego NF4 + adapter**.
 Nie wybierano korzystniejszego wyniku po obejrzeniu odpowiedzi.
 
 Oba warianty korzystają z tego samego splitu validation zbioru
@@ -248,10 +248,8 @@ historii. Pozostałe stare katalogi wyników pozostały niezmienione.
 odczyt adaptera i integralność; skrypt sprawdził też dodatkową ścisłą próbę zapisu.
 Hashowanie bajtów plików testowych służyło wyłącznie ochronie integralności.
 
-Wszystkie zmiany repozytorium są nowymi plikami; `git diff` dla istniejących
-śledzonych plików pozostaje pusty. Uzupełnienie instrukcji jest osobno w
-`.ai/ETAP_4_1_CZ2.md`, aby zachować wymóg tej iteracji tworzenia wyłącznie
-nowych plików. Nie wykonano reset, clean, stash, commit ani push.
+W tym etapie wszystkie zmiany kodu repozytorium dodano jako nowe pliki.
+Nie wykonano reset, clean, stash, commit ani push.
 
 ## F. Artefakty i przekazanie
 

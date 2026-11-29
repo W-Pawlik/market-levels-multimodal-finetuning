@@ -1,4 +1,4 @@
-"""labeling / workflows / verification."""
+"""Odtwarzanie etykiet i sprawdzanie plików pilotażu."""
 from __future__ import annotations
 
 import json

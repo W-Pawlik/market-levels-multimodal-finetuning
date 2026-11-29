@@ -1,387 +1,185 @@
-# Market Levels — projekt pracy inżynierskiej
+# Market Levels
 
-[Rysunki 5.1 i 5.2 do pracy](docs/thesis/README.md): gotowe PNG 300 DPI i SVG,
-skrypt odtwarzania z istniejących wyników testowych oraz raport weryfikacji.
+Projekt pracy inżynierskiej dotyczący dostrajania modelu multimodalnego do
+wyznaczania poziomów wsparcia i oporu na wykresach finansowych. Pakiet obejmuje
+pozyskiwanie OHLC, generowanie danych syntetycznych, rysowanie wykresów,
+etykietowanie poziomów, budowę zbioru, dostrajanie QLoRA i ocenę odpowiedzi.
 
-Etap 4.6B: zakończono jednorazową ewaluację 66 wykresów. Oficjalne
-micro-F1 modelu dostrojonego przy 0,5 ATR wynosi 0,4082397004, JSON 66/66;
-bazowy NF4 ma oficjalne F1=0 wskutek formatu odpowiedzi. Wyboru modelu nie
-zmieniono. [Raport końcowy i audyt](docs/vlm/RAPORT_4_6B_KONCOWA_EWALUACJA_TESTOWA.md).
+## Dane i wyniki
 
-Historyczne przygotowanie 4.6A: gotowy odrębnie autoryzowany mechanizm końcowego testu NF4 base
-i NF4 z wybranym adapterem, z zapisem surowych odpowiedzi oraz wznowieniem.
-**Produkcji testowej jeszcze nie wykonano.**
-[Przygotowanie i testy](docs/vlm/RAPORT_4_6A_PRZYGOTOWANIE_TESTU.md),
-[instrukcja ręcznego wykonania](docs/vlm/INSTRUKCJA_POWERSHELL_4_6.md).
+Dane rzeczywiste pochodzą z Binance Vision: BTCUSDT i ETHUSDT, interwał 4h,
+od stycznia 2020 do października 2026. Lokalny zbiór zawiera po 14 975 świec
+na instrument. W obu szeregach brakuje świecy z 2020-02-19 12:00 UTC;
+luki nie są interpolowane.
 
-Etap 4.5: zamknięto dostrajanie Qwen3-VL. Wybrany adapter po dodatkowym
-eksperymencie ma oficjalne micro-F1 validation **0,4682274247** przy 0,5 ATR;
-model po 350 krokach zachowano. [Raport końcowy](docs/vlm/RAPORT_KONCOWY_DOSTRAJANIA_4_1_4_4.md),
-[wybór i SHA-256](docs/vlm/FINAL_MODEL_SELECTION.json).
-Test nie został wykorzystany do wyboru; jego ocena wymaga osobnego zlecenia
-po niezależnym audycie. Poniższe opisy etapów zachowują ich historyczny stan.
+Zbiór `ds35-800-20261107-a` zawiera 800 wykresów po 120 świec, w rozdzielczości
+1024 × 768 px. Podział chronologiczny i liczebności:
 
-Etap 4.2: pipeline Qwen3-VL z pełnymi checkpointami i wznowieniem,
-`python -m market_levels.cli.train_vlm` oraz `scripts/run_vlm_training.ps1`.
-Skrypt domyślnie wykonuje dry-run. Pełny trening pozostaje do osobnego
-zatwierdzenia. Sprawdzono sześć kroków GPU i dokładną zgodność wznowienia;
-355 testów offline oraz 7 osobnych testów VLM CPU OK.
-[Raport 4.2](docs/vlm/RAPORT_4_2_PIPELINE_TRENINGOWY.md),
-[instrukcja PowerShell](docs/vlm/INSTRUKCJA_POWERSHELL_4_2.md).
+| Podział | Okres danych rzeczywistych | Rzeczywiste | Syntetyczne | Razem |
+| --- | --- | ---: | ---: | ---: |
+| Trening | 2020–2023 | 258 | 440 | 698 |
+| Walidacja | 2024 | 36 | 0 | 36 |
+| Test | 2025–2026-10 | 66 | 0 | 66 |
 
-Etap 4.1, część 1 dodaje lokalny audyt i ograniczony pilot
-`python -m market_levels.cli.vlm_feasibility`: dwa oficjalne modele, osiem
-validation oraz kontrola jednego kroku adaptera na train, w osobnym środowisku.
-[Raport i rekomendacja](docs/vlm/RAPORT_4_1_WYBOR_MODELU_CZ1.md),
-[polecenia PowerShell](docs/vlm/INSTRUKCJA_POWERSHELL_4_1.md).
-Pełnego treningu i ostatecznego wyboru modelu nie wykonano.
+Syntetyki pochodzą z generatora V2 w wariancie `full` z dostrojoną zmiennością.
+Kalibracja korzysta wyłącznie z okresu treningowego. Etykiety S/R wyznacza
+algorytm ekstremów i grupowania cen według ATR.
 
-Etap 3.5, część 2 — zatwierdzone kopie V2-full-refined i produkcyjny
-proces zbioru 800 przykładów. Działają okna, renderer, etykietowanie,
-planowanie, budowa oraz pełne odtworzenie. Pełny trening VLM nie został rozpoczęty.
-[Raport części 2](docs/datasets/RAPORT_3_5_CZ2.md),
-[aktualne polecenia PowerShell](docs/datasets/INSTRUKCJA_POWERSHELL.md).
-Etap 3.6, część 1 dodaje ewaluator zapisanych odpowiedzi `sr-eval-v1`;
-w tamtym etapie wykonano wyłącznie ręczne fixture, bez inferencji ani treningu VLM.
-[Protokół](docs/evaluation/PROTOKOL_3_6.md),
-[raport i testy](docs/evaluation/RAPORT_3_6_CZ1.md),
-[PowerShell ewaluacji](docs/evaluation/INSTRUKCJA_POWERSHELL.md).
-Poniższe opisy wcześniejszych eksperymentów nie są poleceniem ich ponawiania.
+Dostrojono `Qwen/Qwen3-VL-2B-Instruct` metodą QLoRA. Wybrany na walidacji
+adapter uzyskał micro-F1 **0,4682274247** przy tolerancji 0,5 ATR.
+Końcowy test zakończono dla obu wariantów modelu:
 
-Publikacja partii i raportów ponawia krótkotrwałe blokady Windows bez regeneracji
-danych. [Poprawka, testy i polecenia końcowego eksperymentu](docs/WINDOWS_PUBLICATION_RETRY_FIX.md).
+| Wariant NF4 | Micro-F1 przy 0,5 ATR | Poprawny JSON |
+| --- | ---: | ---: |
+| Bazowy | 0 | 0/66 |
+| Dostrojony | 0,4082397004 | 66/66 |
 
-Nowa oddzielna próba stabilności na 20261201/20261211:
-[`run_refinement_fresh_seeds.ps1`](scripts/run_refinement_fresh_seeds.ps1),
-[polecenia PowerShell](docs/FRESH_SEEDS_POWERSHELL.md).
-Autor ukończył historyczne porównania; raporty nie łączą się z poprzednimi seedami.
+Oficjalny ewaluator wymaga surowego JSON. Model bazowy otaczał odpowiedzi
+blokiem Markdown, dlatego wszystkie odpowiedzi odrzucono. Pomocnicza analiza
+po usunięciu tego opakowania jest opisana oddzielnie w raporcie; nie zastępuje
+wyniku oficjalnego. Test nie służył do wyboru adaptera.
 
-Po kalibracji refinement używaj oficjalnego
-[`scripts/run_refinement_comparison.ps1`](scripts/run_refinement_comparison.ps1):
-CheckOnly, SmokeTest, jawny RunFull oraz wznowienie bez nadpisywania.
-[Instrukcja](docs/INSTRUKCJA_POWERSHELL.md),
-[naprawa brakującego pakietu](docs/RAPORT_NAPRAWY_IMPORTU.md).
+- [Dostrajanie i wybór adaptera](docs/vlm/RAPORT_KONCOWY_DOSTRAJANIA_4_1_4_4.md).
+- [Zapis wyboru modelu i sumy SHA-256](docs/vlm/FINAL_MODEL_SELECTION.json).
+- [Końcowa ewaluacja testowa](docs/vlm/RAPORT_4_6B_KONCOWA_EWALUACJA_TESTOWA.md).
+- [Protokół oceny sr-eval-v1](docs/evaluation/PROTOKOL_3_6.md).
 
-Nowość: `bridge_volatility` i osobne dostrojenie dwóch parametrów AR(1),
-z audytem pochodzenia i porównaniem full-original/full-refined/bez mieszanki.
-[Raport refinement](docs/RAPORT_REFINEMENT_V2.md) oraz
-[procedura PowerShell](docs/INSTRUKCJA_REFINEMENT_POWERSHELL.md).
-Historyczne profile refinement pozostają `unapproved`. Nowe kopie dwóch profili
-full zatwierdzono decyzją autora z 2026-11-07, bez ponownej kalibracji.
+## Instalacja i testy
 
-Projekt służy badaniu dostrajania modelu multimodalnego do znajdowania poziomów
-wsparcia i oporu na wykresach finansowych. Docelowy proces obejmuje dane OHLC,
-wykresy, etykiety, zbiory treningowe, dostrajanie, inferencję i ewaluację.
-
-**Działają pobieranie i walidacja OHLC, generator V2-full-refined z profilami
-zatwierdzonymi do pierwszego zbioru, renderer świecowy oraz przetestowany algorytm
-etykietowania wsparć i oporów.** Przygotowano i zweryfikowano pełny zbiór 800
-przykładów. Ostateczny wybór, pełne dostrajanie i pełna ewaluacja modelu VLM
-pozostają do wykonania; ograniczony pilot 4.1 opisano powyżej.
-Lokalnie potwierdzono pełny zakres 2020-01–2026-10: po 14 975
-świec BTCUSDT i ETHUSDT; w obu brak 2020-02-19 12:00 UTC. Nie interpolowano luk.
-
-## Przygotowanie — Windows PowerShell
-
-Python 3.10+ (zalecany 3.11+). Pobieranie i walidacja OHLC używają tylko biblioteki
-standardowej, bez klucza API. Jednorazowo przygotuj środowisko i zainstaluj lokalny pakiet:
+Polecenia wykonuj z katalogu głównego projektu. Pakiet deklaruje Python 3.10+.
+Pobieranie i walidacja OHLC korzystają z biblioteki standardowej.
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install -e ".[charts]"
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 ```
 
-Następnie uruchamiaj testy i pobieranie z katalogu głównego projektu:
+Dodatek `[charts]` instaluje Matplotlib. Zależności VLM są przypięte
+w `configs/vlm/requirements-windows-cu128.txt` oraz
+`configs/vlm/environment-lock.txt`. Trening i inferencja korzystają z osobnego
+środowiska; [instrukcja uruchomienia](docs/vlm/INSTRUKCJA_POWERSHELL_4_1.md)
+opisuje użyte środowisko Windows/CUDA. Zwykłe testy działają offline
+bez ładowania modeli. Dodatkowe testy PyTorch/PEFT są w `tests/checks/`.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\market-levels-download.exe --start 2020-01 --end 2020-01 --dry-run
-.\.venv\Scripts\market-levels-download.exe --start 2020-01 --end 2020-01
-```
+## Pobieranie OHLC
 
-Ostatnie polecenie wykorzystuje istniejące archiwa lub pobiera brakujące pliki
-z Binance Vision. Aby wymusić pracę lokalną:
-
-```powershell
-.\.venv\Scripts\market-levels-download.exe --start 2020-01 --end 2020-01 --offline
-```
-
-Ponowne uruchomienie zapisuje CSV i raporty pod tymi samymi nazwami. Do prób
-używaj osobnego `--output`; offline szuka wtedy archiwów w `<output>/raw/`.
-
-To samo CLI można uruchamiać jako moduł Pythona:
+Plan jednego miesiąca, bez pobierania i zapisu:
 
 ```powershell
 .\.venv\Scripts\python.exe -m market_levels.cli.download --start 2020-01 --end 2020-01 --dry-run
 ```
 
-Pakietowanie wymaga setuptools; podstawowa instalacja nie dodaje zależności
-uruchomieniowych. Renderer korzysta z Matplotlib dostępnego przez dodatek
-`[charts]`: `pip install -e ".[charts]"`. Zależności diagnostyki VLM są przypięte
-w `configs/vlm/` i instalowane wyłącznie w osobnym środowisku.
-Ścieżki danych są liczone względem bieżącego katalogu.
-Stare moduły `src.download_data` i `src.validate_data` zostały usunięte.
-`src` jest katalogiem źródeł, a importowany pakiet nazywa się `market_levels`.
+Przetworzenie lokalnych archiwów:
 
-Instalacja edytowalna tworzy `src/market_levels.egg-info/`: metadane pakietu
-(nazwa, wersja, pliki, polecenia). Katalog jest generowany automatycznie przez
-narzędzia instalacji i ignorowany przez Git. Nie edytuje się go ręcznie.
+```powershell
+.\.venv\Scripts\python.exe -m market_levels.cli.download --start 2020-01 --end 2020-01 --offline
+```
 
-## CLI
+Po pominięciu `--offline` program pobiera brakujące archiwa. Weryfikuje
+SHA-256 i pliki CHECKSUM, czyta ZIP bez wypakowywania oraz sprawdza OHLC,
+znaczniki czasu i ciągłość. Ceny zachowuje jako `Decimal`, czas jako UTC.
+Fallback dzienny dotyczy tylko ostatniego zakończonego miesiąca przy braku
+archiwum miesięcznego; błędna suma kontrolna go nie uruchamia.
 
-| Argument | Wartość domyślna / znaczenie |
+Ponowne uruchomienie zapisuje CSV i raporty pod tymi samymi nazwami. Do prób
+używaj osobnego `--output`; tryb offline szuka archiwów w `<output>/raw/`.
+Domyślny zakres z konfiguracji obejmuje całą historię projektu.
+
+| Argument | Znaczenie |
 | --- | --- |
-| `--config` | `configs/experiment.json`, plik ustawień |
-| `--start` | `history_start_month` z JSON; obecnie `2020-01` |
-| `--end` | `history_end_month` z JSON; obecnie `2026-10` |
-| `--output` | `download.output` z JSON; obecnie `data` |
-| `--symbols` | `symbols` z JSON; obecnie `BTCUSDT ETHUSDT` |
-| `--offline` / `--no-offline` | nadpisz `download.offline`; obecnie `false` |
-| `--strict-gaps` / `--no-strict-gaps` | nadpisz `download.strict_gaps`; obecnie `false` |
-| `--daily-fallback` / `--no-daily-fallback` | nadpisz `download.daily_fallback`; obecnie `true` |
-| `--dry-run` | wyłączony; wypisz URL-e bez pobierania i zapisu |
+| `--config` | Plik konfiguracji; domyślnie `configs/experiment.json` |
+| `--start`, `--end` | Pierwszy i ostatni miesiąc w formacie `YYYY-MM` |
+| `--symbols` | `BTCUSDT`, `ETHUSDT` lub oba symbole |
+| `--output` | Katalog danych; domyślnie `data` |
+| `--offline` / `--no-offline` | Korzystanie wyłącznie z lokalnych archiwów |
+| `--strict-gaps` / `--no-strict-gaps` | Przerwanie po zapisie raportu wykrytych luk |
+| `--daily-fallback` / `--no-daily-fallback` | Obsługa archiwów dziennych |
+| `--dry-run` | Wyświetlenie planu bez zapisu |
 
-Program pobiera miesięczne archiwa spot `4h` z `.CHECKSUM`, weryfikuje SHA-256
-i odczytuje CSV bez wypakowywania ZIP. Zachowuje ceny `Decimal`, czas UTC
-i obsługę milisekund/mikrosekund. Odrzuca niepoprawne OHLC, duplikaty i nieregularne
-odstępy. Raportuje luki, również na brzegach, bez interpolacji. Fallback dzienny
-dotyczy tylko ostatniego zakończonego miesiąca według lokalnej daty komputera,
-przy 404 albo braku lokalnego pliku offline. Błędna suma nie uruchamia fallbacku.
+## Pozostałe polecenia
 
-## Struktura
+Po instalacji dostępne są polecenia konsolowe. Można też uruchamiać moduły
+przez `python -m market_levels.cli.<moduł>`.
+
+| Etap | Moduł CLI | Dokumentacja |
+| --- | --- | --- |
+| Generowanie OHLC | `generate_synthetic` | [Generator v1](docs/SYNTHETIC_GENERATOR.md), [v2](docs/SYNTHETIC_GENERATOR_V2.md) |
+| Kalibracja | `calibrate_synthetic` | [Kalibracja i porównania](docs/SYNTHETIC_CALIBRATION_COMPARISON.md) |
+| Porównanie syntetyków | `compare_synthetic` | [Polecenia v2](docs/SYNTHETIC_V2_POWERSHELL.md) |
+| Dostrajanie zmienności v2 | `refine_v2_volatility` | [Procedura](docs/INSTRUKCJA_REFINEMENT_POWERSHELL.md) |
+| Porównanie profili | `refinement_comparison` | [Uruchamianie i wznowienie](docs/INSTRUKCJA_POWERSHELL.md) |
+| Audyt i pilotaż wykresów | `audit_charts` | [Wykresy](docs/charts/INSTRUKCJA_POWERSHELL.md) |
+| Etykietowanie pilotażu | `label_pilot` | [Etykietowanie](docs/labeling/INSTRUKCJA_POWERSHELL.md) |
+| Budowa i weryfikacja zbioru | `build_dataset` | [Zbiory](docs/datasets/INSTRUKCJA_POWERSHELL.md) |
+| Ocena zapisanych odpowiedzi | `evaluate` | [Ewaluacja](docs/evaluation/INSTRUKCJA_POWERSHELL.md) |
+| Trening i walidacja adaptera | `train_vlm` | [Trening](docs/vlm/INSTRUKCJA_POWERSHELL_4_3_CZ1.md), [dodatkowa epoka](docs/vlm/INSTRUKCJA_POWERSHELL_4_4.md) |
+| Końcowy test | `final_test` | [Sesja testowa](docs/vlm/INSTRUKCJA_POWERSHELL_4_6.md) |
+
+Trening i końcowy test wymagają ustawień zatwierdzenia oraz odpowiednich flag
+CLI. Zakończonej generacji testowej nie można ponowić w tej samej sesji.
+Wznowienie sprawdza tożsamość konfiguracji, kodu i zapisanych artefaktów.
+Obrazy z naniesionymi poziomami służą do diagnostyki; wejściem VLM są czyste
+wykresy i instrukcja.
+
+## Konfiguracja
+
+`configs/experiment.json` wskazuje fragmenty ustawień danych, generatorów
+i budowy zbioru przez `$file` / `$section`. `$file` jest względny wobec pliku
+wejściowego, a ścieżki danych i wyjścia są względne wobec katalogu uruchomienia.
+Argumenty CLI mają pierwszeństwo przed JSON. Obsługiwane są także pełne pliki
+konfiguracji, w tym snapshoty zapisane z wynikami.
+
+[Mapa konfiguracji](configs/README.md) opisuje podział sekcji.
+Osobne ustawienia modelu, treningu i testu są w `configs/vlm/`.
+
+## Struktura kodu
 
 ```text
-configs/experiment.json          wejście konfiguracji i odwołania do sekcji
 src/market_levels/
-    configuration.py            konfiguracja pobierania
-    cli/                        stabilne polecenia i argumenty
-    core/                       OHLC, czas, walidacja, statystyki i ATR
-    shared/                     integralność, ścieżki, manifesty i publikacja
+    cli/                    argumenty i polecenia
+    core/                   OHLC, czas, statystyki i ATR
+    shared/                 konfiguracja, integralność, zapis i publikacja
     data_processing/
-        real/                   Binance i workflow pobierania
-        synthetic/              generatory, profile, kalibracja i diagnostyka
-        windows/                okna oraz odrębne reguły selekcji
-        io/                     wspólny CSV i odczyt chronologii
-    charts/                     metryki, renderer i pilotaż
-    labeling/                   algorytm S/R i nakładki diagnostyczne
-    datasets/                   plan, budowa, audyt i odtworzenie zbioru
-    evaluation/                 zapisane odpowiedzi, metryki i porównania
-    experiments/refinement/     istniejący runner i wznowienie
-    modeling/, training/, inference/       ograniczona diagnostyka VLM (4.1)
-data/                           lokalne dane i raporty
-results/                        wyniki diagnostyki i ewaluacji
-tests/unit/                     testy jednostkowe według obszarów
-tests/integration/              testy offline i CLI według obszarów
-tests/support/                  współdzielone fixture i ścieżki testów
-tests/fixtures/                 niezmienne wzorce wyników
-docs/                           architektura, decyzje, licencja, raport
-pyproject.toml                  src-layout i polecenie pakietu
+        real/               archiwa Binance, HTTP i parser
+        synthetic/          generatory, profile i kalibracja
+        windows/            selekcja okien cenowych
+        io/                 odczyt i zapis CSV
+    charts/                 renderer i audyt wykresów
+    labeling/               etykietowanie S/R i nakładki
+    datasets/               planowanie, budowa i weryfikacja zbioru
+    modeling/               ładowanie modeli i pomiary zasobów
+    training/               QLoRA, maskowanie i checkpointy
+    inference/              generowanie i zapis odpowiedzi
+    evaluation/             walidacja JSON, dopasowanie i metryki
+    experiments/refinement/ porównania profili i wznowienie
 ```
 
-Szczegóły: [ARCHITECTURE.md](docs/ARCHITECTURE.md).
-W obszarach powtarzają się `domain`, `workflows`, `io`, `reporting` i `config`,
-stosownie do istniejących odpowiedzialności. README obszarów zawierają mapy
-plików i punktów wejścia. Refaktoryzacja zachowała polecenia, konfigurację
-i wyniki algorytmów; [raport i zakres kontroli](docs/refactoring/RAPORT_REFAKTORYZACJI_SRC.md).
-Testy nie wymagają Internetu; zachowano sześć pierwotnych przypadków testowych.
+[Architektura](docs/ARCHITECTURE.md) opisuje zależności i mapę modułów.
+Testy jednostkowe są w `tests/unit/`, integracyjne w `tests/integration/`,
+a wzorce w `tests/fixtures/`. `scripts/` zawiera skrypty PowerShell,
+kontrole artefaktów i generowanie materiałów do pracy.
 
-## Konfiguracja i plan rozwoju
+## Materiały do pracy
 
-**CLI automatycznie wczytuje `configs/experiment.json`.** Zmiana zakresu dat,
-listy symboli lub sekcji `download` zmienia pobieranie. Argumenty CLI mają
-pierwszeństwo przed JSON. Plik jest wymagany również przy `--dry-run`;
-błędna konfiguracja przerywa działanie przed pobieraniem i zapisem.
-Ścieżka konfiguracji oraz `download.output` są względne wobec katalogu uruchomienia.
-Spoza projektu podaj `--config` z odpowiednią ścieżką.
+- [Rysunki do podrozdziału 5.4](docs/thesis/README.md): PNG i SVG odtwarzane z zapisanych wyników testu.
+- [Listingi do rozdziału 4](docs/thesis/listings/README.md): fragmenty kodu w Pythonie, PNG i SVG.
+- [Decyzje dotyczące danych i generatora](docs/DECYZJE_3_3.md).
+- [Budowa zbioru 800 przykładów](docs/datasets/RAPORT_3_5_CZ2.md).
 
-Ustawienia generatora, kalibracji, refinementu, chronologii i budowy zbioru są
-w pięciu fragmentach wskazanych z `experiment.json`. Odwołania `$file` są
-względne wobec tego pliku; ścieżki danych i wyjścia nadal wobec CWD.
-Dotychczasowe pełne JSON-y i zapisane konfiguracje wyników nadal działają.
-[Mapa plików i zasady konfiguracji](configs/README.md).
-
-```json
-"download": {
-  "output": "data",
-  "offline": false,
-  "strict_gaps": false,
-  "daily_fallback": true
-}
-```
-
-Na przykład zmień `symbols` na `["BTCUSDT"]` i oba pola `history_*_month`
-na `2020-01`, aby domyślnie przetwarzać tylko BTCUSDT ze stycznia 2020.
-Obecny plik zachowuje cały zatwierdzony zakres. Plan można obejrzeć bez pobierania:
-
-```powershell
-.\.venv\Scripts\market-levels-download.exe --dry-run
-.\.venv\Scripts\market-levels-download.exe --config configs/experiment.json --start 2020-01 --end 2020-01 --symbols BTCUSDT --dry-run
-```
-
-Źródło, rynek i interwał są sprawdzane: obecna implementacja obsługuje Binance
-Vision spot, BTCUSDT/ETHUSDT i `4h`. Inna wartość powoduje błąd zamiast cichego
-zignorowania ustawienia. Zatwierdzony zakres to 2020-01–2026-10.
-Parametry przyszłego eksperymentu: 120 świec na wykres,
-przesunięcie treningowe 60, walidacyjne/testowe 120, zatwierdzone 800 wykresów,
-45% danych rzeczywistych i 55% syntetycznych, początkowo 1024 × 768 px.
-Te parametry nie są używane przez pobieranie; są aktywne w budowie zbioru.
-
-Działają okna cenowe, wykresy Matplotlib, etykiety i przygotowanie zbiorów
-obraz–instrukcja–JSON. Działa ograniczony pilot modeli, inferencji i kroku adaptera.
-Pełny trening, model i docelowe hiperparametry wymagają osobnej decyzji.
-
-## Generator syntetyczny OHLC
-
-Sekcja `synthetic` steruje osobnym CLI; nie zmienia pobierania Binance.
-Domyślnie `diagnostic=false`, a brak zatwierdzonych profili zatrzymuje wykonanie.
-Do kontroli działania jawnie włącz diagnostykę:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\market-levels-generate-synthetic.exe --diagnostic --count 5 --symbols BTCUSDT ETHUSDT --seed 20261103 --dry-run
-.\.venv\Scripts\market-levels-generate-synthetic.exe --diagnostic --count 5 --symbols BTCUSDT ETHUSDT --seed 20261103 --output data/synthetic
-```
-
-`--count` oznacza liczbę **na instrument**: powyższy przykład zapisuje 10
-niezależnych serii po 120 świec. Ponowne identyczne uruchomienie odmawia zapisu.
-Inny `--seed` tworzy nową partię. `--output` nie może wskazywać `data/processed`.
-Równoważnie: `python -m market_levels.cli.generate_synthetic`.
-
-Każda świeca powstaje z 12 kroków logarytmicznego ruchu ceny. Obsługiwane fazy:
-trend wzrostowy/spadkowy, konsolidacja z powrotem do środka i krótkie wybicie.
-Wyniki zawierają CSV, metadane JSON, statystyki i manifest. Data od 2000-01-01 UTC
-jest wyłącznie indeksem symulacji. Sam generator nie przypisuje splitów;
-proces budowy zbioru umieszcza syntetyki wyłącznie w train.
-
-Kalibracja wymaga jawnego dozwolonego okresu, osobno dla BTC i ETH; pomija
-przejścia przez luki. Podział `chronological_v1` jest zatwierdzony: trening 2020–2023,
-walidacja 2024, test 2025–2026-10. Autor wykonał kalibrację v1 i diagnostykę
-60+60, a następnie audyty V2-full-refined i pilotaż renderera/etykietowania.
-Dwa profile V2-full-refined zatwierdzono w nowych plikach do zbioru 800 przykładów.
-
-Opis parametrów, API kalibracji, format wyników i ograniczenia:
-[SYNTHETIC_GENERATOR.md](docs/SYNTHETIC_GENERATOR.md).
-Wyniki wykonanej weryfikacji: [raport wdrożenia](docs/SYNTHETIC_IMPLEMENTATION_REPORT.md).
-
-## Kalibracja i opisowe porównanie z treningiem
-
-Nowe polecenia po `pip install -e .`:
-
-- `market-levels-calibrate`: jawne `--symbol`, `--input`, `--start`, `--end`,
-  `--output`, opcjonalne `--config` i `--dry-run`; zakres musi należeć do treningu.
-  Profil zawsze pozostaje `unapproved`.
-- `market-levels-compare-synthetic`: odczyt rzeczywistych OHLC i istniejącego
-  manifestu syntetycznego, losowanie nienakładających się okien bez luk,
-  statystyki zbiorcze/okienne, autokorelacja i raport JSON/Markdown.
-
-Granice w `chronological_split` odnoszą się do otwarcia świecy UTC i są włącznie.
-Potwierdzono lokalnie po 8765/2196/4014 świec w treningu/walidacji/teście dla obu
-instrumentów. Z treningu można wybrać maksymalnie 72 rozłączne okna po 120 świec;
-selekcja 60 jest wykonalna mimo luki. Nie używamy walidacji/testu do kalibracji
-ani dopasowania generatora. Odczytywany jest pełny CSV; ceny poza treningiem nie
-wchodzą do obliczeń diagnostycznych.
-
-Pełne polecenia PowerShell: kalibracja BTC i ETH, generowanie 60+60 ze seedem
-20261105, przechwycenie ścieżki automatycznej partii i porównania osobno dla
-instrumentów: [instrukcja procesu](docs/SYNTHETIC_CALIBRATION_COMPARISON.md).
-Autor wykonał kalibrację v1 i porównania. Wyniki są opisowym porównaniem
-z treningiem użytym do kalibracji, nie niezależną walidacją generatora.
-
-## Generator v2 i kontrolowane warianty
-
-Dodano wersję `2.0.0`: model zamknięcia 4h, skalowany most Browna, mieszankę
-normalną o wariancji jednostkowej i stacjonarną log-zmienność AR(1).
-Domyślnie nadal działa v1; jego algorytm, seedy i historyczne metadane zachowano.
-
-```powershell
-.\.venv\Scripts\market-levels-generate-synthetic.exe --generator-version v2 --v2-variant full --diagnostic --count 2 --symbols BTCUSDT ETHUSDT --seed 20261107 --output data/synthetic/v2-manual-smoke --dry-run
-```
-
-Warianty v2: `base`, `bridge`, `tails`, `volatility`, `full`.
-`market-levels-calibrate --generator-version v2` tworzy osobny profil schematu 2
-na treningu, przez ograniczoną łączną kalibrację na kilku seedach. Profile
-pozostają `unapproved`. Sekcje `synthetic_v2` i `synthetic_v2_calibration`
-przechowują robocze ustawienia i siatki; nie zmieniają domyślnej matematyki v1.
-
-Istniejący CLI porównania obsługuje oba schematy i tryb `--reports` do tabeli
-Realne/V1/V2-* oraz oceny zmiany błędów na identycznych oknach rzeczywistych.
-Autor wykonał wcześniej kalibrację i porównanie 60+60 dla v1; lokalne raporty
-potwierdzają problemy, które uzasadniają v2. Nie przeprowadzono jeszcze empirycznej
-oceny poprawy v2 w ramach pierwotnego wdrożenia. Mała próba v2 korzystała
-wyłącznie ze sztucznej referencji. Później autor ukończył porównanie na pięciu
-seedach i wskazał V2-full-refined do dalszej pracy. Historyczne profile
-pozostają `unapproved`; zatwierdzone kopie opisano w raporcie części 2.
-
-[Matematyka i kalibracja v2](docs/SYNTHETIC_GENERATOR_V2.md),
-[pełna instrukcja PowerShell](docs/SYNTHETIC_V2_POWERSHELL.md),
-[raport wdrożenia i testów](docs/SYNTHETIC_V2_IMPLEMENTATION_REPORT.md).
-
-## Audyt różnorodności i pilotaż wykresów
-
-Etap diagnostyczny analizuje istniejące V2-full-refined z pięciu seedów oraz
-renderuje 24–32 PNG 1024 × 768. Rzeczywiste okna i progi zmienności pochodzą
-wyłącznie z train 2020–2023. Nie generuje nowych OHLC ani nie zatwierdza profili.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[charts]"
-.\scripts\run_chart_audit.ps1
-```
-
-Nowy katalog `results/diagnostics/dc-<id>` zawiera audyt Markdown/JSON i `pilot/`
-z PNG, bocznymi JSON oraz dokładnymi 120 świecami CSV dla każdego obrazu.
-Te same zasady rysowania obowiązują obie grupy; PNG nie zawierają źródła ani S/R.
-[Raport renderera](docs/charts/RAPORT_RENDERERA.md),
-[polecenia i odtwarzalność](docs/charts/INSTRUKCJA_POWERSHELL.md),
-[testy](docs/charts/RAPORT_TESTOW.md).
+Raporty etapów zachowują stan z daty ich powstania. Ich zapisy o planowanych
+pracach odnoszą się do tamtych etapów. Końcowe wyniki opisują raporty
+dostrajania i testu wskazane powyżej.
 
 ## Dane i licencja
 
-Zachowano ścieżki i schematy:
-`data/raw/<symbol>/4h/<monthly|daily>/`,
-`data/processed/<symbol>_4h_<start>_<end>.csv`,
-`data/reports/<symbol>_<start>_<end>.json` oraz `manifest_<start>_<end>.json`.
-Nagłówek CSV: `open_time_utc,open,high,low,close`. Manifest zachowuje źródła,
-SHA-256 i metadane licencji. Dane, raporty i wyniki są ignorowane przez Git.
+Dane, wagi, adaptery i checkpointy pozostają lokalne. Układ danych:
+`data/raw/<symbol>/4h/<monthly|daily>/`, `data/processed/`, `data/reports/`.
+CSV ma nagłówek `open_time_utc,open,high,low,close`.
+Manifesty zawierają źródła i sumy kontrolne.
 
-Zastrzeżenia: [LICENCJA_DANYCH.md](docs/LICENCJA_DANYCH.md).
-Ustalenia: [DECYZJE_3_3.md](docs/DECYZJE_3_3.md).
-Pełnych danych i wag nie publikujemy automatycznie. Kod projektu jest udostępniony na [licencji MIT](LICENSE). MIT nie obejmuje
-danych Binance ani nie zastępuje ich warunków licencyjnych. Wykonane kontrole i ograniczenia opisuje
-[raport refaktoryzacji](docs/REFACTORING_REPORT.md).
+Kod jest udostępniony na [licencji MIT](LICENSE). Licencja kodu nie obejmuje
+danych Binance ani materiałów pochodnych; [warunki i ograniczenia danych](docs/LICENCJA_DANYCH.md).
 
-## Instrukcje dla AI
-
-Punkt wejścia dla agentów to [AGENTS.md](AGENTS.md).
-Katalog [.ai/](.ai/README.md) przechowuje trwałe zasady, aktualny stan projektu
-i sposób weryfikacji zmian. Czytaj go przed pracą nad kodem.
-
-Repozytorium: [GitHub](https://github.com/W-Pawlik/market-levels-multimodal-finetuning).
-## Etap 3.4 — etykietowanie poziomów
-
-Działa deterministyczny algorytm S/R i osobne CLI `market-levels-label-pilot`.
-Przygotowano 32 etykiety i oddzielne obrazy diagnostyczne z pilotażu 3.3.
-[Raport](docs/labeling/RAPORT_3_4.md) i [instrukcja PowerShell](docs/labeling/INSTRUKCJA_POWERSHELL.md).
-Obrazy z liniami służą wyłącznie diagnostyce. Ręczna ocena autora pozostaje otwarta.
-
-## Etap 3.5, część 1 — historyczny plan i mała próba danych
-
-`python -m market_levels.cli.build_dataset` udostępnia `preflight`, `smoke`,
-`verify`. Plan: 698 train, 36 validation, 66 test; syntetyki wyłącznie w train.
-Lokalne dane pozwalają wybrać po 129/18/33 rzeczywiste okna BTC i ETH.
-Próba obejmuje 8 diagnostycznych przykładów JSONL z `split: null`.
-W części 1 profile pozostały `unapproved`; nie budowano wówczas finalnych 800 obrazów.
-[Raport](docs/datasets/RAPORT_3_5_CZ1.md),
-[PowerShell](docs/datasets/INSTRUKCJA_POWERSHELL.md),
-[format](docs/datasets/FORMAT.md).
-
-## Etap 3.5, część 2 — zatwierdzenie i produkcja
-
-Nowe polecenia CLI: `approve`, `build`; `verify` rozpoznaje zbiór produkcyjny
-i odtwarza wszystkie obrazy, etykiety oraz syntetyczne OHLC.
-Liczebności określa wyłącznie `dataset_build.targets`: train 698 (258 realnych
-i 440 syntetycznych), validation 36 realnych, test 66 realnych. Udział syntetyków
-w train to 63,04%, w całym zbiorze 55%. `splits/train.jsonl`, `validation.jsonl`
-i `test.jsonl` są oddzielne. Metadane pozostają poza wejściem modelu.
-Nowe profile są w `data/synthetic/approved-ds35-20261107`;
-oryginalne pliki i audyty zachowano. Przeglądowe PNG z poziomami są wyłącznie
-w oddzielnej diagnostyce. [Raport](docs/datasets/RAPORT_3_5_CZ2.md).
+[Repozytorium GitHub](https://github.com/W-Pawlik/market-levels-multimodal-finetuning).

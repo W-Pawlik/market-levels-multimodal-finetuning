@@ -17,7 +17,7 @@ def main():
     if output.exists() or checksum.exists():
         raise FileExistsError('Odmowa nadpisania ZIP lub sumy kontrolnej')
     paths = []
-    for name in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts', '.ai',
+    for name in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts',
                  'results/diagnostics/ds35-pre-20261107-b',
                  'results/diagnostics/ds35-smoke-20261107-a',
                  'results/diagnostics/ds35-check-20261107-a',
@@ -28,7 +28,7 @@ def main():
             raise FileNotFoundError(directory)
         paths.extend(p for p in directory.rglob('*') if p.is_file()
                      and '__pycache__' not in p.parts and p.suffix not in ('.pyc', '.pyo'))
-    paths.extend(root/name for name in ('AGENTS.md', 'README.md', 'LICENSE', 'pyproject.toml', '.gitignore'))
+    paths.extend(root/name for name in ('README.md', 'LICENSE', 'pyproject.toml', '.gitignore'))
     config = read_configuration(root/'configs/experiment.json')
     paths.extend(root/name for name in config['dataset_build']['profiles'].values())
     payloads = {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(set(paths))}

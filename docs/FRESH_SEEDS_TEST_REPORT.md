@@ -1,4 +1,4 @@
-# Testy nowej próby stabilności — 2026-11-06
+# Testy nowej próby stabilności: 2026-11-06
 
 Pełny zestaw: **141 testów OK**, bez pominięć, 76.656 s.
 Windows PowerShell, CPython 3.13.15; brak nowych zależności.
@@ -33,10 +33,10 @@ testów przez dziedziczenie klasy fixture.
 Oddzielnie uruchomiono rzeczywisty `run_refinement_fresh_seeds.ps1` z obcego
 katalogu terminala, z wyjściem wyłącznie w temp:
 
-- CheckOnly — OK: istniejące profile i raporty, SHA, split i referencja;
-- SmokeTest — OK: 32 serie, osiem manifestów, 16 raportów indywidualnych,
+- CheckOnly: OK: istniejące profile i raporty, SHA, split i referencja;
+- SmokeTest: OK: 32 serie, osiem manifestów, 16 raportów indywidualnych,
   dwa podsumowania z dokładnie czterema grupami i wyłącznie dwoma nowymi seedami;
-- ResumeDirectory — OK: ukończony smoke ponownie zweryfikowany;
+- ResumeDirectory: OK: ukończony smoke ponownie zweryfikowany;
 - obie tabele STABILITY.md istnieją i zawierają wskazane metryki.
 
 Log pełnego zestawu i log natywnego PowerShell znajdują się w handoffie.

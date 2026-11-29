@@ -1,4 +1,4 @@
-"""labeling / domain / algorithm."""
+"""Wyznaczanie poziomów wsparcia i oporu z ekstremów OHLC."""
 from __future__ import annotations
 
 from decimal import Decimal, ROUND_HALF_UP, localcontext

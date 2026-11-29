@@ -1,4 +1,4 @@
-# Etap 3.5 — PowerShell
+# Etap 3.5: PowerShell
 
 ## Część 2: aktualna ścieżka produkcyjna
 

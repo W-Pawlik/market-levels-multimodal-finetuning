@@ -1,5 +1,8 @@
 # Rysunki do podrozdziału 5.4
 
+Pięć listingów kodu do rozdziału 4, ich źródła i polecenie odtwarzania:
+[docs/thesis/listings/README.md](listings/README.md).
+
 Wygenerowano dwa rzeczywiste przykłady końcowego testu dostrojonego modelu,
 bez nowej inferencji, treningu ani generowania danych cenowych.
 

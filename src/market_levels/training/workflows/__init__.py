@@ -1,1 +1,1 @@
-"""Bounded adapter diagnostics."""
+"""Trening QLoRA i próby stabilności adaptera."""

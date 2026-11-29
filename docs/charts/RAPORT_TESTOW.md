@@ -1,4 +1,4 @@
-# Testy audytu i renderera — 2026-11-06
+# Testy audytu i renderera: 2026-11-06
 
 Wykonano natywnie na Windows, CPython 3.13.15, Matplotlib 3.11.2, backend Agg.
 Nie deklaruje się wykonania na innych wersjach Pythona, platformach ani fontach.

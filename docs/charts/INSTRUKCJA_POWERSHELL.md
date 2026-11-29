@@ -1,4 +1,4 @@
-# Audyt i pilotaż — PowerShell
+# Audyt i pilotaż: PowerShell
 
 Uruchamiaj z głównego katalogu projektu, w istniejącym środowisku Windows:
 
@@ -39,7 +39,7 @@ są wyliczane jako pominięte; dwie jednakowo duże partie powodują błąd
 niejednoznaczności. W takim przypadku wskaż węższy katalog źródeł.
 Braki i niepoprawne przykłady są raportowane i nie są naprawiane nową generacją;
 pilotaż może mieć mniej obrazów. Kod sukcesu oznacza utworzenie diagnostyki,
-a nie zatwierdzenie jakości — sprawdź `quality_errors`, `completeness`,
+a nie zatwierdzenie jakości. Sprawdź `quality_errors`, `completeness`,
 `duplicate_ohlc` oraz `pilot.coverage` w JSON.
 
 Źródła lokalnego wykonania:

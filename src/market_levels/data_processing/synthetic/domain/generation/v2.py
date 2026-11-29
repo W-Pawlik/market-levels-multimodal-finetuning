@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / v2."""
+"""Generator OHLC z mostem Browna, grubymi ogonami i zmiennością AR(1)."""
 from __future__ import annotations
 
 import math
@@ -64,7 +64,6 @@ def generate_example_v2(symbol: str, seed: int, profile: dict, settings: Synthet
                 innovation = (mixture_value(epsilon, rng["tail_selector"].random(), params.tail_probability, params.tail_scale)
                               if active["tails"] else epsilon)
                 drift = regime["mu"] - regime["mean_reversion"] * (opening_log - regime["center_log_price"])
-                # Jeden zwrot 4h, nie suma dwunastu ciężkoogonowych zaburzeń.
                 log_price = opening_log + drift + sigma * innovation
                 gamma = params.bridge_gamma if active["bridge"] else 1.0
                 log_path = brownian_bridge(rng["intracandle"], opening_log, log_price, sigma, gamma)

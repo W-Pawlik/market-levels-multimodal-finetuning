@@ -1,4 +1,4 @@
-"""data_processing / synthetic / config / generation."""
+"""Wczytywanie ustawień generatorów v1 i v2."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

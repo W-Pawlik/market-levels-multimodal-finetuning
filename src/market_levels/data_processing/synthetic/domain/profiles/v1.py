@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / profiles / v1."""
+"""Tworzenie, walidacja i zatwierdzanie profili generatora v1."""
 from __future__ import annotations
 
 import hashlib

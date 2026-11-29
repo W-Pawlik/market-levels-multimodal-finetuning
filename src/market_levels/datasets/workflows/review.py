@@ -1,4 +1,4 @@
-"""datasets / workflows / review."""
+"""Próbki zbioru z nakładkami poziomów do przeglądu."""
 
 import json
 from pathlib import Path

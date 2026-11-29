@@ -1,4 +1,4 @@
-"""evaluation / workflows / compare."""
+"""Porównanie dwóch ocen wykonanych na tych samych referencjach."""
 from __future__ import annotations
 
 from pathlib import Path

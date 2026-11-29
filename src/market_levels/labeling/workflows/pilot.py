@@ -1,4 +1,4 @@
-"""labeling / workflows / pilot."""
+"""Etykietowanie istniejących okien pilotażu."""
 from __future__ import annotations
 
 import platform

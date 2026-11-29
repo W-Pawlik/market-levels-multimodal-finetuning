@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / profiles / v2."""
+"""Tworzenie profili generatora v2 i ustawień reżimów."""
 from __future__ import annotations
 
 import json

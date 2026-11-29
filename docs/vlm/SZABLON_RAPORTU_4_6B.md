@@ -1,4 +1,4 @@
-# Końcowa ewaluacja Qwen3-VL — szablon 4.6B
+# Końcowa ewaluacja Qwen3-VL: szablon 4.6B
 
 Status: niewypełniony. Nie wykonano produkcyjnej inferencji ani ewaluacji testowej
 w ramach 4.6A. Brak liczb jakości nie oznacza wyniku zerowego.

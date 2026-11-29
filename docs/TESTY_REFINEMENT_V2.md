@@ -1,4 +1,4 @@
-# Wykonana weryfikacja refinement v2 — 2026-11-05
+# Wykonana weryfikacja refinement v2: 2026-11-05
 
 Środowisko: Windows, Windows PowerShell, CPython 3.13.15,
 lokalna `.venv`, bez nowych zależności wykonawczych.

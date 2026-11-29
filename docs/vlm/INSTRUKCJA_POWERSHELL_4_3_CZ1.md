@@ -1,14 +1,12 @@
-# Etap 4.3, część 1 — ręczne uruchomienie kroków 1–25
+# Etap 4.3, część 1: ręczne uruchomienie kroków 1–25
 
 Przygotowano jeden eksperyment: 698 train, dwie epoki, 350 aktualizacji.
 Ta instrukcja uruchamia tylko pierwszy odcinek. Treningu jeszcze nie wykonano.
-Do uruchomienia wystarcza zwykły Windows PowerShell; IDE, Codex, notebook,
-serwer HTTP i zewnętrzne API nie są potrzebne.
+Proces uruchamia się lokalnie w Windows PowerShell.
 
 ## A. Przygotowanie
 
-Zapisz pracę i zamknij VS Code oraz Codexa. Zamknij zbędne aplikacje korzystające
-z GPU/RAM. Z menu Start otwórz Windows PowerShell. W ustawieniach zasilania
+Zapisz pracę i zamknij zbędne aplikacje korzystające z GPU/RAM. Z menu Start otwórz Windows PowerShell. W ustawieniach zasilania
 sprawdź, czy komputer nie uśnie podczas eksperymentu; skrypty nie zmieniają
 ustawień systemowych. Nie zatrzymuj losowo usług Windows.
 
@@ -46,10 +44,10 @@ Preflight nie uruchamia uczenia ani nie ładuje modelu. Tworzy kontekst CUDA
 do kontroli BF16/GPU, sprawdza wersje, pamięć i lokalne SHA-256 bazowych wag.
 Nie potrzebuje flagi zatwierdzenia treningu. Nie omijaj odmowy przez podnoszenie
 progów. Po poprawnej kontroli jej proces kończy się i zwalnia własny kontekst.
-Właściwy proces powtarza preflight tuż przed ładowaniem modelu. Codex nie wykonał
-tego rzeczywistego preflight podczas przygotowania.
+Właściwy proces powtarza preflight tuż przed ładowaniem modelu.
+Podczas przygotowania instrukcji nie wykonano tego rzeczywistego preflight.
 
-## C. Pierwsze 25 kroków — wykonuje wyłącznie autor
+## C. Pierwsze 25 kroków: wykonuje wyłącznie autor
 
 W tym samym interaktywnym terminalu, dopiero po poprawnym preflight:
 
@@ -162,15 +160,15 @@ lub tracebacku nie wolno zignorować. Każda rozbieżność oznacza brak zalicze
 odcinka. Zatrzymaj się i przekaż materiały do analizy.
 
 Przyszłe odcinki tego samego eksperymentu zachowają konfigurację i pełny stan:
-po wznowieniu z 25 kolejny krok to 26; granica 175 przetworzy 698 przykładów,
-a 350 — 1396. Ostatnia grupa każdej epoki ma dwa przykłady. Granica 175 kończy
+po wznowieniu z 25 kolejny krok to 26. Po kroku 175 przetworzono 698 przykładów,
+a po kroku 350 przetworzono 1396. Ostatnia grupa każdej epoki ma dwa przykłady. Granica 175 kończy
 proces ze statusem `validation_due`; 350 ze statusem `complete`, a końcową
 walidację uruchamia się później osobno. Ta część nie zawiera poleceń wznowienia
 ani walidacji. Nie są wykonywane automatycznie.
 
 ## F. Błędy i przekazanie do analizy
 
-Kod 0 oznacza kontrolowane zakończenie, 1 — błąd, 3 — zatrzymanie z powodu
+Kod 0 oznacza kontrolowane zakończenie, 1 oznacza błąd, a 3 oznacza zatrzymanie z powodu
 pamięci hosta. Błąd argumentów parsera może zwrócić 2. Nie utożsamiaj samego
 kodu 0 z zaliczeniem; wymagane są wszystkie kontrole sekcji E.
 
@@ -188,7 +186,7 @@ Program nie zmienia rozdzielczości, rank, LR, schedulera, liczby kroków ani
 pliku stronicowania i nie ponawia automatycznie treningu. Wznawianie wymaga
 oddzielnej analizy oraz świadomego uruchomienia autora.
 
-Przekaż do ChatGPT: `result.json`, `events.jsonl`, `preflight.json`,
+Do analizy przebiegu zachowaj: `result.json`, `events.jsonl`, `preflight.json`,
 `effective-config.json`, `identity.json`, `model.json` (jeżeli powstał),
 `checkpoints/step-000025/metadata.json`, `manifest.json`, `manifest.sha256`,
 log konsoli obok przebiegu, zapis kodu zakończenia oraz osobny raport preflight.

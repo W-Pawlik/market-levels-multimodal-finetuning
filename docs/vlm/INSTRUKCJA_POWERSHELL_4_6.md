@@ -1,4 +1,4 @@
-# Etap 4.6 — ręczne wykonanie końcowego testu
+# Etap 4.6: ręczne wykonanie końcowego testu
 
 Przygotowano 2026-11-12. **W etapie 4.6A nie uruchomiono właściwej inferencji
 ani oceny testowej.** Polecenia B–D są przeznaczone dla autora po niezależnej
@@ -7,7 +7,7 @@ Nie zmieniaj modelu, konfiguracji, danych ani promptu na podstawie testu.
 
 ## A. Przygotowanie
 
-Zamknij VS Code/Codexa oraz inne aplikacje zajmujące VRAM. Otwórz osobny
+Zamknij zbędne aplikacje zajmujące VRAM. Otwórz osobny
 Windows PowerShell 5.1 lub nowszy. Polecenia wykonuj z katalogu projektu.
 
 ```powershell
@@ -104,7 +104,7 @@ Obie wersje: `eval()`, wszystkie gradienty wyłączone, `torch.inference_mode()`
 ### Przerwanie, OOM i wznowienie
 
 Nie ma automatycznego retry ani zmniejszenia obrazu, offloadu i zmiany generowania.
-OOM/błąd kończy proces; kod 1, Ctrl+C — kod 130. Zatrzymanie kontrolowane:
+OOM/błąd kończy proces; kod 1, Ctrl+C daje kod 130. Zatrzymanie kontrolowane:
 utwórz `STOP` w katalogu aktywnego wariantu (w drugim oknie PowerShell).
 
 ```powershell

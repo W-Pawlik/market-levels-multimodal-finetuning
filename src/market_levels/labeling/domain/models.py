@@ -1,4 +1,4 @@
-"""labeling / domain / models."""
+"""Ekstrema, grupy cenowe i wynik etykietowania."""
 from __future__ import annotations
 
 import json

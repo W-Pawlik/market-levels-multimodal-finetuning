@@ -1,1 +1,1 @@
-"""Bounded local baseline inference."""
+"""Inferencja pilotażowa, walidacja i końcowy test modelu."""

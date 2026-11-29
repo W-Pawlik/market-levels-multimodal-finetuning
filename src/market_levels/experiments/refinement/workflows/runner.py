@@ -1,4 +1,4 @@
-"""experiments / refinement / workflows / runner."""
+"""Wykonywanie i wznawianie porównań generatora."""
 from __future__ import annotations
 
 import json

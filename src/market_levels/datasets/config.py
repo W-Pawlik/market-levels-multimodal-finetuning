@@ -1,4 +1,4 @@
-"""datasets / config."""
+"""Wczytywanie planu zbioru i ustawień generatora."""
 from __future__ import annotations
 
 from pathlib import Path

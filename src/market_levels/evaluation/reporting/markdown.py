@@ -1,4 +1,4 @@
-"""evaluation / reporting / markdown."""
+"""Raport Markdown z wyników ewaluacji."""
 from __future__ import annotations
 
 from ..protocol import VERSION, PROTOCOL_SHA256

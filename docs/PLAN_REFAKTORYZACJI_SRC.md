@@ -15,7 +15,7 @@ miejsce, a wspólna logika świec i czasu przestaje należeć do generatora synt
 
 To organizacja inspirowana podziałem domenowym, z prostymi funkcjami i istniejącymi
 dataclass. Nie wymaga klas Service/Repository/Factory, kontenera zależności ani
-nowego frameworka. Jest zgodna z zasadą prostoty z `.ai/RULES.md`.
+nowego frameworka. Zachowuje prosty podział odpowiedzialności.
 
 Celami są łatwiejsze odnajdywanie kodu, czytelne zależności, rzeczywista
 reużywalność i możliwość testowania obliczeń bez plików, HTTP i renderowania.
@@ -588,8 +588,7 @@ Nie testujemy arbitralnej maksymalnej liczby plików ani samej obecności katalo
 Każdy aktywny obszar otrzymuje krótki README: odpowiedzialność, punkt wejścia,
 lokalizacja algorytmu i formatów, sposób uruchomienia testów. Główny README
 pokazuje aktualną mapę oraz stabilne polecenia. `docs/ARCHITECTURE.md` opisuje
-faktyczny końcowy układ; `.ai/CURRENT_STATE.md` aktualizujemy po wykonaniu,
-nie jako deklarację ukończenia planu.
+faktyczny końcowy układ po wykonaniu zmian.
 
 Skrypty `verify_chart_pilot.py`, `verify_dataset_stage.py`,
 `audit_production_similarity.py` i narzędzia handoff wymagają kontroli importów
@@ -617,7 +616,7 @@ nie edytujemy ręcznie istniejących `build/` i `*.egg-info/`.
 
 2026-11-08 wykonano:
 
-- Odczyt instrukcji `.ai/README.md`, `RULES.md`, `CURRENT_STATE.md`, `WORKFLOW.md`,
+- Odczyt instrukcji projektu,
   dokumentacji architektury, README i konfiguracji pakietowania.
 - Inwentaryzację wszystkich plików Python w src, definicji i importów przez AST;
   przegląd najważniejszych modułów, powtórzeń i powiązań z testami/skryptami.

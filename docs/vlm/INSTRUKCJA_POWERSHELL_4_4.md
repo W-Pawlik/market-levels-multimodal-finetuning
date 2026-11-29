@@ -1,8 +1,8 @@
-# Etap 4.4 — dodatkowa epoka od adaptera po kroku 350
+# Etap 4.4: dodatkowa epoka od adaptera po kroku 350
 
 Instrukcja dla **Windows CMD**. Kod i dry-run są przygotowane; treningu etapu
 4.4 ani walidacji GPU nie uruchomiono. Polecenia treningowe wykonuje autor po
-zamknięciu VS Code i Codexa. Nie potrzeba IDE, serwera, notebooka ani API.
+zamknięciu zbędnych aplikacji zajmujących GPU/RAM.
 
 To **nowy eksperyment**: źródłowe wagi LoRA z kroku 350, ale nowy AdamW,
 scheduler, RNG i sampler. Nie jest równoważny treningowi trzech epok od początku
@@ -10,7 +10,7 @@ z jednym schedulerem. Źródłowy eksport i checkpoint 350 pozostają bez zmian.
 
 ## A. Przygotowanie i kontrole
 
-Zapisz pracę, zamknij VS Code/Codexa i zbędne aplikacje GPU/RAM. Otwórz CMD
+Zapisz pracę i zamknij zbędne aplikacje korzystające z GPU/RAM. Otwórz CMD
 z menu Start. Sprawdź ustawienia uśpienia i wolne miejsce bez automatycznych
 zmian systemowych. Nie zmieniaj środowiska, sterownika, usług ani pagefile.
 
@@ -57,7 +57,7 @@ Preflight tworzy kontekst CUDA dla kontroli GPU/BF16 i sprawdza wersje, zasoby
 oraz SHA-256 modelu bazowego; nie ładuje modelu i nie uczy. Autor wykonuje go
 po zamknięciu IDE. Po kodzie innym niż 0 nie uruchamiaj treningu.
 
-## B. Odcinek 1 — lokalne kroki 1–25
+## B. Odcinek 1: lokalne kroki 1–25
 
 Po poprawnym dry-run i preflight, w tej samej sesji CMD:
 
@@ -129,9 +129,9 @@ bez odtworzenia stanu na GPU. Zapis checkpointu sprawdza również deserializacj
 `state.pt` na CPU. Faktyczne odtworzenie modelu, AdamW, schedulera i RNG nastąpi
 dopiero przy ręcznym wznowieniu nowego eksperymentu.
 
-## D. Odcinek 2 — wznowienie lokalnych kroków 26–175
+## D. Odcinek 2: wznowienie lokalnych kroków 26–175
 
-Po analizie odcinka 1, znów po zamknięciu IDE/Codexa, ustaw zmienne z sekcji A
+Po analizie odcinka 1 i zwolnieniu GPU/RAM ustaw zmienne z sekcji A
 oraz rzeczywistą ścieżkę pierwszego przebiegu. Jeżeli nadal jesteś w tej samej
 sesji, `%RUN_DIR%` już ją zawiera:
 
@@ -167,7 +167,9 @@ Umowne 350+175=525 jest liczbą aktualizacji obu eksperymentów, bez wspólnego
 schedulera. `optimizer_state=new` i `scheduler_state=new` w pochodzeniu oznaczają
 utworzenie ich na początku etapu 4.4, a nie reset przy każdym wznowieniu.
 
-## E. Walidacja — po zakończeniu obu odcinków
+<a id="e-walidacja--po-zakończeniu-obu-odcinków"></a>
+
+## E. Walidacja: po zakończeniu obu odcinków
 
 Nie uruchamiaj jej równolegle z treningiem. Zakończony proces zwolni kontekst
 CUDA. Oceniamy tylko te same 36 validation, oryginalny prompt i generowanie,
@@ -214,8 +216,8 @@ opiera się na małej walidacji, nie na niezależnym teście.
 
 ## F. Błędy i przekazanie plików
 
-Kod 0 oznacza poprawny koniec procesu, 1 — błąd, 2 może oznaczać błąd argumentów,
-3 — zatrzymanie ze względu na RAM/commit. Kod i zawartość wyniku sprawdzaj razem.
+Kod 0 oznacza poprawny koniec procesu, 1 oznacza błąd, 2 może oznaczać błąd argumentów,
+3 oznacza zatrzymanie ze względu na RAM/commit. Kod i zawartość wyniku sprawdzaj razem.
 Przy OOM, NaN/Inf, odmowie guard, złej rewizji, hashach/tensorach, nieudanym
 zapisie, braku wersji bibliotek lub nieoczekiwanym zamknięciu zachowaj logi
 i ostatni poprawny checkpoint. Nie uruchamiaj automatycznie ponownie i nie

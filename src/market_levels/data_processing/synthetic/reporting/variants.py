@@ -1,4 +1,4 @@
-"""data_processing / synthetic / reporting / variants."""
+"""Tabela Markdown z porównaniem wariantów generatora."""
 from __future__ import annotations
 
 import json

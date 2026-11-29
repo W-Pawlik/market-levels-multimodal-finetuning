@@ -37,7 +37,7 @@ walidacji znajduje się w `PROFILE_VALIDATION.json` w handoffie.
 
 Nie ponawiano kalibracji BTC/ETH ani nie wykonywano dużych eksperymentów.
 Testy korzystają wyłącznie z dotychczasowych małych sztucznych fixture.
-Zmiany: ten dokument, `.ai/CURRENT_STATE.md`, `synthetic/refinement.py`
+Zmiany: ten dokument, `synthetic/refinement.py`
 oraz dwa istniejące pliki `test_refinement_v2.py` / `test_refinement_v2_pipeline.py`.
 Handoff zawiera aktualny projekt, log pełnego zestawu testów i potwierdzenie hashów;
 nie zawiera lokalnych profili ani danych rynku.

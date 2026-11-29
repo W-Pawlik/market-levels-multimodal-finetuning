@@ -1,4 +1,4 @@
-"""evaluation / io / inputs."""
+"""Odczyt referencji, surowych predykcji i manifestów przebiegu."""
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,4 @@
-# Refinement v2 — Windows PowerShell
+# Refinement v2: Windows PowerShell
 
 Po wykonanej kalibracji używaj [oficjalnej procedury porównania](INSTRUKCJA_POWERSHELL.md)
 z CheckOnly/SmokeTest/RunFull i wznowieniem. Poniższy dokument zachowuje opis
@@ -149,7 +149,7 @@ Save-RefinementSummary -Runs $smallRuns -Name 'small-summary'
 To 16 serii po 120 świec: cztery grupy × dwa symbole × dwa przykłady.
 Wyniki oceniają działanie ścieżki, nie realizm rynku. Tej próby nie łącz z count=60.
 
-## 4. Właściwa ocena na trzech znanych seedach — uruchomi autor osobno
+## 4. Właściwa ocena na trzech znanych seedach: uruchomi autor osobno
 
 Najpierw odzyskaj stare raporty V1/full z lokalnego katalogu. Kod nie modyfikuje
 ich i nie przelicza statystyk. Gdy raportu brak, używa dokładnie jednego starego

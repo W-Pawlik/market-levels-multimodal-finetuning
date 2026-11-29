@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / calibration / candidates."""
+"""Kandydaci parametrów do kalibracji generatora v2."""
 from __future__ import annotations
 
 from copy import deepcopy

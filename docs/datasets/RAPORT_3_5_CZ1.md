@@ -1,4 +1,4 @@
-# Etap 3.5, część 1 — mechanizm budowy zbioru
+# Etap 3.5, część 1: mechanizm budowy zbioru
 
 Data wykonania: 2026-11-07. Wdrożono planowanie, walidację i małą próbę
 end-to-end. **Nie zbudowano finalnego zbioru 800 wykresów.** Nie generowano nowych
@@ -188,7 +188,7 @@ walidatora o `--diagnostic` zapisano w raporcie maszynowym jako przyczynę
 blokady; nie jest zaleceniem użycia takiej flagi do tworzenia właściwego zbioru.
 
 Nowy master seed planu to **2027013501**. Seedy 440 przyszłych przykładów
-wyznacza dotychczasowe `example_seed(master_seed, symbol, index)` — SHA-256,
+wyznacza dotychczasowe `example_seed(master_seed, symbol, index)` z użyciem SHA-256,
 bez zależności od kolejności symboli i liczebności partii. Nie losowano OHLC.
 Nie ma kolizji wewnętrznych ani kolizji z **54 lokalnymi manifestami**
 obejmującymi **618 unikalnych seedów przykładów**. Wykluczono także seedy

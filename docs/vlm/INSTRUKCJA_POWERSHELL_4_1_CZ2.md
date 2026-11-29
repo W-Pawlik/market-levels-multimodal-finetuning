@@ -1,4 +1,4 @@
-# Etap 4.1, część 2 — polecenia PowerShell
+# Etap 4.1, część 2: polecenia PowerShell
 
 Uruchamiać z katalogu głównego projektu. Środowisko VLM pozostaje oddzielone
 od `.venv` procesu danych. Nie instalować ponownie bibliotek ani wag.

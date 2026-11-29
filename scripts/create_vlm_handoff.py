@@ -27,11 +27,11 @@ def main() -> None:
     if any(p.exists() for p in (output, manifest_path, checksum_path)):
         raise FileExistsError('Handoff output already exists')
     paths = set()
-    for folder in ('src/market_levels', 'configs', 'tests', 'docs', 'scripts', '.ai'):
+    for folder in ('src/market_levels', 'configs', 'tests', 'docs', 'scripts'):
         for path in (root / folder).rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts and path.suffix.lower() in ('.py', '.ps1', '.md', '.json', '.jsonl', '.txt', '.csv', '.png'):
                 paths.add(path)
-    for name in ('AGENTS.md', 'README.md', 'LICENSE', 'pyproject.toml', '.gitignore'):
+    for name in ('README.md', 'LICENSE', 'pyproject.toml', '.gitignore'):
         paths.add(root / name)
     for path in run.rglob('*'):
         relative = path.relative_to(run)

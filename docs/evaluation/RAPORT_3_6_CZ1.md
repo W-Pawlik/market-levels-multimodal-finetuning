@@ -1,4 +1,4 @@
-# Etap 3.6, część 1 — implementacja i kontrola ewaluatora
+# Etap 3.6, część 1: implementacja i kontrola ewaluatora
 
 Data: 2026-11-07. Wdrożono deterministyczny mechanizm oceny zapisanych surowych
 odpowiedzi. **Nie wybrano ani nie uruchomiono VLM; nie wykonywano inferencji,

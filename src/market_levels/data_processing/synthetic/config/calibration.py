@@ -1,4 +1,4 @@
-"""data_processing / synthetic / config / calibration."""
+"""Ustawienia kalibracji generatora v2."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace

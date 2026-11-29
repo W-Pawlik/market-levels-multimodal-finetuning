@@ -28,8 +28,6 @@ jako kalibracja rynku.
 `+` nowy, `~` zmodyfikowany. Dane lokalne i wyniki diagnostyczne są ignorowane w Git.
 
 ```text
-~ .ai/CURRENT_STATE.md
-~ .ai/WORKFLOW.md
 ~ README.md
 ~ configs/experiment.json
 docs/

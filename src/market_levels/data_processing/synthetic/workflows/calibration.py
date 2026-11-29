@@ -1,4 +1,4 @@
-"""data_processing / synthetic / workflows / calibration."""
+"""Kalibracja generatorów na świecach z okresu treningowego."""
 from __future__ import annotations
 
 import hashlib

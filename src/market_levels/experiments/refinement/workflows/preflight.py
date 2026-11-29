@@ -1,4 +1,4 @@
-"""experiments / refinement / workflows / preflight."""
+"""Kontrola środowiska, profili i źródeł przed porównaniem."""
 from __future__ import annotations
 
 import importlib

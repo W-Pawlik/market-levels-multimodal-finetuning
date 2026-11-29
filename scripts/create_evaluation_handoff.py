@@ -16,13 +16,13 @@ def main():
     if args.output.exists() or checksum.exists():
         raise FileExistsError('Odmowa nadpisania ZIP lub sumy kontrolnej')
     paths = []
-    for name in ('src/market_levels','tests','configs','docs','scripts','.ai',args.diagnostic):
+    for name in ('src/market_levels','tests','configs','docs','scripts',args.diagnostic):
         folder = root/name
         if not folder.is_dir():
             raise FileNotFoundError(folder)
         paths.extend(p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts
                      and p.suffix not in ('.pyc','.pyo'))
-    paths.extend(root/name for name in ('AGENTS.md','README.md','LICENSE','pyproject.toml','.gitignore'))
+    paths.extend(root/name for name in ('README.md','LICENSE','pyproject.toml','.gitignore'))
     payloads = {p.relative_to(root).as_posix():p.read_bytes() for p in sorted(set(paths))}
     payloads['HANDOFF_README.md'] = (
         '# Etap 3.6, część 1\n\n'

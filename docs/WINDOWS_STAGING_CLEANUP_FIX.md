@@ -43,8 +43,7 @@ tym samym pomocnikiem. Matematyki, seedów, formatów i profili nie zmieniono.
 
 Nowe pliki: `data_processing/staging.py`, `tests/integration/test_staging_cleanup.py`
 i ten dokument. Zmiany: `pipelines/synthetic.py`, `pipelines/compare_synthetic.py`,
-`synthetic/calibration.py`, `docs/ARCHITECTURE.md`, `docs/SYNTHETIC_V2_POWERSHELL.md`
-oraz `.ai/CURRENT_STATE.md`.
+`synthetic/calibration.py`, `docs/ARCHITECTURE.md`, `docs/SYNTHETIC_V2_POWERSHELL.md`.
 
 Przed poprawką 96 testów OK; po poprawce **106 testów OK**. Dziesięć nowych testów
 obejmuje przejściowe/trwałe blokady, rzeczywisty uchwyt Windows, błąd generatora,
@@ -56,7 +55,7 @@ w nowym systemowym katalogu tymczasowym z istniejącymi profilami v2: kod 0,
 kompletna partia, brak pozostałości. Bez ponownej kalibracji i dużych eksperymentów.
 SHA-256 wszystkich 381 wcześniejszych plików processed/ i synthetic/ bez zmian.
 
-## Ponowienie w nowym output — PowerShell
+## Ponowienie w nowym output: PowerShell
 
 Z katalogu głównego projektu:
 

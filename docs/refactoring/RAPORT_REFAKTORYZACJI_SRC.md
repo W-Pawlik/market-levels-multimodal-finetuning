@@ -1,4 +1,4 @@
-# Refaktoryzacja src — wykonanie i kontrola zgodności
+# Refaktoryzacja src: wykonanie i kontrola zgodności
 
 Data: 2026-11-08. Wykonano plan zlecony przez autora. Zmiany dotyczą organizacji
 kodu, współdzielenia zgodnych operacji technicznych, testów i dokumentacji.

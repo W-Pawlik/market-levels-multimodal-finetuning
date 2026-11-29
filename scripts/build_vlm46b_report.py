@@ -34,7 +34,7 @@ def main():
     integrity = read(OUT/'integrity.json')
     selection = read(ROOT/'FINAL_MODEL_SELECTION.json')
     ft = metrics['finetuned-nf4']['tolerances']['0.5']
-    sections = ['''# Etap 4.6B — końcowa ewaluacja testowa Qwen3-VL
+    sections = ['''# Etap 4.6B: końcowa ewaluacja testowa Qwen3-VL
 
 Data dokumentacji: 2026-11-12 (Europe/Warsaw). Status: końcowa ewaluacja
 zakończona; raport opracowany offline na podstawie istniejących artefaktów.

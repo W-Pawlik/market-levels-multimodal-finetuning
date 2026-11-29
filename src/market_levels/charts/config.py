@@ -1,4 +1,4 @@
-"""charts / config."""
+"""Stałe renderera i kategorie audytu wykresów."""
 from __future__ import annotations
 
 

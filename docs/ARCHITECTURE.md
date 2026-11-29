@@ -1,47 +1,25 @@
 # Architektura Market Levels
 
-Etap 4.6A dodaje niezależną ścieżkę końcowego testu: `inference/final_config.py`,
-`io/final_inputs.py` (tylko manifest/PNG), `io/final_state.py` (atomowe rekordy,
-łańcuch hashy, blokada procesu), `io/final_model.py` (dotychczasowe NF4/dekodowanie,
-adapter wyłącznie do inferencji), `workflows/final_test.py` i `final_scoring.py`.
-CLI `market_levels.cli.final_test` i osobny PowerShell wymagają zgody testowej.
-Stała sesja rezerwuje jedną parę; oficjalny ewaluator jest wywoływany dopiero
-po kontroli obu kompletnych surowych wyników. Training, validate-adapter,
-read_split i sr-eval-v1 zachowują dotychczasową semantykę. Implementacja
-i offline/mocki są sprawdzone; produkcyjnego testu nie uruchomiono.
-[Raport 4.6A](vlm/RAPORT_4_6A_PRZYGOTOWANIE_TESTU.md).
+Projekt jest jednym pakietem badawczym `market_levels` w układzie src.
+Przepływ obejmuje dane OHLC, generowanie syntetyków, wykresy, etykietowanie,
+budowę zbioru, dostrajanie QLoRA oraz ocenę zapisanych odpowiedzi.
 
-Etap 4.4 dodaje `training/io/initialization.py` (manifesty rodzica, dokładne
-tensory i inicjalizacja wyłącznie wag LoRA) oraz `domain/provenance.py`
-(lokalny postęp nowego eksperymentu). CLI/PowerShell mają tryb `extra-epoch`,
-oddzielne zatwierdzenie, rozłączne initialize/resume i konfigurację jednej
-epoki/175 kroków. Wspólna pętla/checkpointy pozostają; dodatkowe metadane
-wiążą nowy eksperyment z adapterem po 350. Stare identity/resume nie są osłabione.
-[Raport 4.4](vlm/RAPORT_4_4_PRZYGOTOWANIE_DODATKOWEJ_EPOKI.md).
+Trening Qwen3-VL korzysta z PyTorch/PEFT. Checkpoint zawiera wagi adaptera,
+AdamW, scheduler, sampler i RNG. Eksport adaptera jest osobnym artefaktem.
+Inicjalizacja dodatkowego eksperymentu wczytuje wyłącznie zweryfikowane wagi
+LoRA rodzica; wznowienie odtwarza pełny stan tego samego eksperymentu.
+Walidacja adaptera działa w kolejnym procesie, po zakończeniu treningu.
 
-Etap 4.3 część 1 przygotowuje zatwierdzoną konfigurację 350 kroków i ręczny
-odcinek 25 kroków bez zmian pipeline'u. Nie uruchomiono Qwen ani walidacji.
-Aktualny sposób uruchamiania: [PowerShell 4.3](vlm/INSTRUKCJA_POWERSHELL_4_3_CZ1.md).
+Końcowy test ma oddzielny plan, CLI i sesję dwóch wariantów NF4.
+Loader odczytuje manifest oraz obrazy; nie przekazuje modelowi etykiet ani OHLC.
+Każda odpowiedź jest zapisywana atomowo i wiązana łańcuchem hashy.
+Ewaluacja jest dostępna dopiero po kontroli kompletności obu przebiegów.
 
-Etap 4.2 rozszerza ścieżkę Qwen3-VL o pętlę PyTorch/PEFT:
-`training/config.py`, `domain/schedule.py`, `io/{data,checkpoints,resources,events}.py`
-i `workflows/pipeline.py`. Wykorzystuje istniejące ładowanie NF4, maskowanie
-i wejścia obrazu, bez zmiany interfejsów pilota. CLI `train_vlm` i skrypt
-`run_vlm_training.ps1` oddzielają dry-run/preflight/smoke/full. Pełny checkpoint
-ma AdamW, scheduler, sampler i RNG; eksport adaptera jest osobny. Granica
-walidacji kończy proces treningowy. `adapter_validation.py` wykonuje inferencję
-w kolejnym procesie; diagnostyka cen w osobnych modułach inference używa
-niezmienionych funkcji evaluation. Pełny trening czeka na osobną decyzję.
-[Raport](vlm/RAPORT_4_2_PIPELINE_TRENINGOWY.md).
-
-Stan po reorganizacji z 2026-11-08. Jest to jeden pakiet badawczy market_levels
-w układzie src. Działają dane, generatory, wykresy, etykietowanie, zbiory
-oraz ewaluacja zapisanych odpowiedzi. Etap 4.1 dodaje ograniczoną diagnostykę
-modeli VLM i jednego kroku adaptera; nie implementuje pełnego treningu.
-
-[Raport refaktoryzacji](refactoring/RAPORT_REFAKTORYZACJI_SRC.md),
-[pierwotny plan](PLAN_REFAKTORYZACJI_SRC.md),
-[mapa przeniesionych symboli](refactoring/SYMBOL_MAP.json).
+Dostrajanie i test zostały zakończone. Wyniki opisują
+[raport dostrajania](vlm/RAPORT_KONCOWY_DOSTRAJANIA_4_1_4_4.md) oraz
+[raport testu](vlm/RAPORT_4_6B_KONCOWA_EWALUACJA_TESTOWA.md).
+Historia podziału kodu: [raport refaktoryzacji](refactoring/RAPORT_REFAKTORYZACJI_SRC.md)
+i [mapa przeniesionych symboli](refactoring/SYMBOL_MAP.json).
 
 ## Jak odnaleźć kod
 
@@ -54,11 +32,11 @@ modeli VLM i jednego kroku adaptera; nie implementuje pełnego treningu.
 | data_processing/synthetic/ | Generowanie v1/v2, profile, kalibracja i porównania. | [README](../src/market_levels/data_processing/synthetic/README.md) |
 | charts/ | Metryki, dobór pilotażu, renderer i odczyt pilotażu. | [README](../src/market_levels/charts/README.md) |
 | labeling/ | Algorytm S/R, modele wyniku, nakładki i pilotaż. | [README](../src/market_levels/labeling/README.md) |
-| datasets/ | Approval, plan, produkcja, próba, audyt i odtworzenie. | [README](../src/market_levels/datasets/README.md) |
-| evaluation/ | Ścisły JSON, matching, metryki i sparowane raporty. | [README](../src/market_levels/evaluation/README.md) |
+| datasets/ | Zatwierdzanie profili, plan, budowa, audyt i odtworzenie zbioru. | [README](../src/market_levels/datasets/README.md) |
+| evaluation/ | Walidacja JSON, dopasowanie poziomów, metryki i sparowane raporty. | [README](../src/market_levels/evaluation/README.md) |
 | modeling/ | Przypięte checkpointy, procesory, lokalne ładowanie i pomiary. | [README](../src/market_levels/modeling/README.md) |
-| inference/ | Osiem validation, wejście bez etykiet, surowe odpowiedzi i pomocnicza ocena. | [README](../src/market_levels/inference/README.md) |
-| training/ | Maskowanie SFT i dokładnie jeden krok adaptera na czterech train. | [README](../src/market_levels/training/README.md) |
+| inference/ | Pilotaż, walidacja i końcowy test; wejścia bez etykiet i surowe odpowiedzi. | [README](../src/market_levels/inference/README.md) |
+| training/ | Trening QLoRA, maskowanie SFT, harmonogram i pełne checkpointy. | [README](../src/market_levels/training/README.md) |
 | experiments/refinement/ | Istniejący runner, preflight, checkpointy i wznowienie. | [README](../src/market_levels/experiments/README.md) |
 | cli/ | Dotychczasowe polecenia, argumenty, komunikaty i błędy. | [Entry pointy](../pyproject.toml) |
 
@@ -70,9 +48,8 @@ W obszarach powtarzają się role:
 - reporting/: prezentacja gotowych wyników;
 - config/ lub config.py: rzeczywiste ustawienia i ich walidacja.
 
-Katalogi grupują istniejące odpowiedzialności. Nie tworzymy pustych warstw,
-klas Service/Repository/Factory ani globalnego katalogu zmiennych i utils.py.
-Małe spójne moduły, np. evaluation/protocol.py, pozostają osobnymi plikami.
+Katalogi grupują odpowiedzialności. Małe moduły wspólne dla obszaru,
+np. `evaluation/protocol.py`, pozostają bezpośrednio w jego katalogu.
 
 ## Zależności
 
@@ -218,4 +195,5 @@ instalacji pakietu. CLI `vlm_feasibility` obsługuje select/download/infer/train
 odrzuca test i pełny trening. Inference korzysta z modeling; training z modelingu
 i wejść inference. Oba obszary używają istniejących funkcji evaluation bez zmiany
 reguł ani kontroli kompletności zwykłego ewaluatora.
-Pełny trening i ostateczny wybór modelu nadal wymagają osobnej decyzji autora.
+Pełny trening obsługuje osobny CLI `train_vlm`, a końcowy test obsługuje `final_test`.
+Ich flagi zatwierdzenia są niezależne od ustawień pilotażu.

@@ -1,1 +1,1 @@
-"""Supervised target masking."""
+"""Maskowanie tokenów, harmonogram i postęp treningu."""

@@ -33,7 +33,7 @@ Kilka pasujących profili lub duplikaty raportów są błędem, nie wybieramy na
 Wszystkie ścieżki względne są rozwiązywane względem projektu ustalonego ze skryptu.
 Można wywołać skrypt pełną ścieżką z dowolnego katalogu terminala.
 
-## Mała próba — 8 nowych serii
+## Mała próba: 8 nowych serii
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_refinement_comparison.ps1 -SmokeTest
@@ -42,7 +42,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_refinement
 Zapisz wypisaną ścieżkę katalogu przebiegu. Powstaną dwa manifesty i cztery raporty
 JSON/Markdown. Ponowne wywołanie bez ResumeDirectory stworzy osobny nowy przebieg.
 
-## Pełne porównanie — uruchamia autor świadomie, osobno
+## Pełne porównanie: uruchamia autor świadomie, osobno
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_refinement_comparison.ps1 -RunFull
@@ -95,7 +95,7 @@ Opcjonalne `real_csv` mapuje BTCUSDT/ETHUSDT na źródłowe pliki CSV.
 `historical_reports` to lista dokładnie 12 istniejących raportów indywidualnych
 V1/full-original z trzech znanych seedów i obu symboli, nie raportów zbiorczych.
 Te pola można pominąć, aby korzystać z domyślnego wyszukiwania.
-Nie podawaj nowych wag ani parametrów kalibracji — skrypt nie prowadzi kalibracji.
+Nie podawaj nowych wag ani parametrów kalibracji, ponieważ skrypt nie prowadzi kalibracji.
 
 Przy błędzie przeczytaj wskazany log w katalogu temp lub `logs/` i `error-*.log`
 w przebiegu. Nie uruchamiaj starszego `run_refinement_known_seeds.ps1`.

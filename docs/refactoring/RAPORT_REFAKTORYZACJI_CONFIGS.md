@@ -1,7 +1,7 @@
 # Refaktoryzacja configs bez zmiany parametrów i algorytmów
 
 Data kontroli: 2026-11-09T20:47:11+01:00. Referencja: commit
-`4483906bcdde8982ced7d929cf56774b81cd4bac` — zakończona reorganizacja src wraz
+`4483906bcdde8982ced7d929cf56774b81cd4bac`: zakończona reorganizacja src wraz
 z raportem niezależnej kontroli. Ten commit wypchnięto na origin/main; stan
 zdalnej gałęzi potwierdzono przez git ls-remote. Przed podziałem konfiguracji
 drzewo robocze było czyste. Podział configs pozostaje osobnym zestawem zmian.

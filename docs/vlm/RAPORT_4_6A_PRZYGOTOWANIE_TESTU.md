@@ -1,4 +1,4 @@
-# Etap 4.6A — przygotowanie końcowej ewaluacji
+# Etap 4.6A: przygotowanie końcowej ewaluacji
 
 Data: 2026-11-12. **Właściwej inferencji Qwen ani ewaluacji produkcyjnego
 zbioru testowego nie wykonano.** Gotowe są implementacja, kontrole offline,
@@ -231,7 +231,7 @@ stabilności pełnego Qwen ani deterministyczności CUDA po wznowieniu.
   `tests/integration/evaluation/test_final_test_fixture.py`,
   `tests/checks/check_vlm46_backend.py`.
 - Dokumenty: niniejszy raport, [PowerShell](INSTRUKCJA_POWERSHELL_4_6.md),
-  [szablon 4.6B](SZABLON_RAPORTU_4_6B.md), aktualizacje `.ai`, README i architektury.
+  [szablon 4.6B](SZABLON_RAPORTU_4_6B.md), aktualizacje README i architektury.
 
 Żaden wcześniejszy moduł produkcyjny, konfiguracja treningowa, ewaluator,
 raport 4.5 lub wybrany checkpoint nie został zmieniony w 4.6A.

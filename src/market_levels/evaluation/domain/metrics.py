@@ -1,4 +1,4 @@
-"""evaluation / domain / metrics."""
+"""Agregacja trafień, błędów cenowych i metryk P/R/F1."""
 
 from collections import Counter
 from decimal import Decimal, localcontext

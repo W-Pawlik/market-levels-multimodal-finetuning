@@ -1,4 +1,4 @@
-"""datasets / workflows / approval."""
+"""Zatwierdzanie kopii profili do budowy zbioru."""
 from __future__ import annotations
 
 import json

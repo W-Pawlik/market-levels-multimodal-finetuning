@@ -1,4 +1,4 @@
-"""experiments / refinement / reporting."""
+"""Podsumowanie porównania na nowych ziarnach losowania."""
 from __future__ import annotations
 
 

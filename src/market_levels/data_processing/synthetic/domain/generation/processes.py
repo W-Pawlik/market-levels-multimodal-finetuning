@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / processes."""
+"""Most Browna, mieszanka normalna i proces log-zmienności."""
 from __future__ import annotations
 
 import hashlib

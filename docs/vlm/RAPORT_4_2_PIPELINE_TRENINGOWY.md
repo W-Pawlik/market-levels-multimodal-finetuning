@@ -1,4 +1,4 @@
-# Etap 4.2 — pipeline treningowy Qwen3-VL
+# Etap 4.2: pipeline treningowy Qwen3-VL
 
 2026-11-10. Artefakty: `results/vlm42-pipeline-20261110-a/`.
 Zaimplementowano pełny pipeline i wykonano ograniczoną próbę techniczną.
@@ -13,7 +13,7 @@ scheduler i zapis, lecz nie wykazano jego bezpiecznej integracji na 8 GB z tym
 modelem, NF4, zamrożoną wizją i polityką typów PEFT pod Windows. Nie wykonano
 benchmarku Trainer i nie przypisujemy mu zmierzonego narzutu. Niewielka pętla
 zachowuje przygotowanie obrazu, maskowanie i batch=1 ze sprawdzonego pilota.
-Autograd i AdamW pozostają implementacjami PyTorch; adapter — PEFT.
+Autograd i AdamW pozostają implementacjami PyTorch; adapter pozostaje implementacją PEFT.
 
 Interfejsy pilota 4.1 zachowano. Nowe elementy:
 
@@ -228,7 +228,7 @@ kopie obok ocen: `results/evaluation/vlm42-price-baseline-20261110-a-{nf4,bf16}/
 Pomocnicze F1 nie jest oficjalne. MAE dotyczy tylko dopasowanych par; referencje
 są poziomami naszego algorytmu, nie dowodem prawdy rynkowej.
 
-## Propozycja etapu 4.3 — do osobnego zatwierdzenia
+## Propozycja etapu 4.3: do osobnego zatwierdzenia
 
 Jeden ograniczony eksperyment: 2 epoki / 350 kroków, LR=0,0002, linear decay,
 18 kroków warmup (~5%), seed=20261110, batch=1, accumulation=4, limit 2048,
@@ -271,5 +271,5 @@ Lokalne końcowe checkpointy: `gpu-a/checkpoints/step-000003/` i
 `handoff/vlm42-pipeline-20261110-a.zip` i zewnętrzny SHA-256. ZIP zawiera aktywny
 kod, konfiguracje, testy, dokumentację i małe wyniki iteracji z własnym manifestem;
 wyklucza wagi, adaptery, state.pt, dane, środowiska i cache. Metadane checkpointów
-opisują pliki lokalne — sama paczka nie służy do wznowienia. Po przekazaniu
+opisują pliki lokalne. Sama paczka nie służy do wznowienia. Po przekazaniu
 nie rozpoczynać pełnego treningu ani etapu 4.3.

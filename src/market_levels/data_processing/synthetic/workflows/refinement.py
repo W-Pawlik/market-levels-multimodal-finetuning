@@ -1,4 +1,4 @@
-"""data_processing / synthetic / workflows / refinement."""
+"""Dostrajanie parametrów zmienności istniejącego profilu v2."""
 from __future__ import annotations
 
 import hashlib

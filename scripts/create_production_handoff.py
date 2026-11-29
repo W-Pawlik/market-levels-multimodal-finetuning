@@ -40,11 +40,11 @@ def main():
     args = parser.parse_args()
     root = Path.cwd().resolve()
     paths = []
-    for folder in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts', '.ai',
+    for folder in ('src/market_levels', 'tests', 'configs', 'docs', 'scripts',
                    args.review, args.control, args.preflight, args.approved):
         paths.extend(p for p in Path(folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts
                      and p.suffix not in ('.pyc', '.pyo'))
-    paths.extend(Path(name) for name in ('README.md','AGENTS.md','LICENSE','pyproject.toml','.gitignore'))
+    paths.extend(Path(name) for name in ('README.md','LICENSE','pyproject.toml','.gitignore'))
     approval = json.loads((args.approved/'approval.json').read_text(encoding='utf-8'))
     paths.extend(Path(r['original_path']) for r in approval['profiles'])
     paths.extend(p for p in args.dataset.iterdir() if p.is_file())

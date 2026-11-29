@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / dispatch."""
+"""Wybór generatora na podstawie wersji profilu."""
 
 from .v1 import generate_example as generate_example_v1
 from .models import SyntheticExample

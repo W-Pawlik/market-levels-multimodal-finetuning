@@ -1,4 +1,4 @@
-"""data_processing / real / workflows / download."""
+"""Pobieranie archiwów, walidacja świec i zapis raportów."""
 from __future__ import annotations
 
 from datetime import date, datetime, timezone

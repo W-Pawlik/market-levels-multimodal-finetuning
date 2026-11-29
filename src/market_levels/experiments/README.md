@@ -4,8 +4,6 @@ Koordynacja istniejących eksperymentów refinement; bez nowego treningu lub inf
 
 [Architektura i reguły zależności](../../../docs/ARCHITECTURE.md).
 
-Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuje pliki, reporting składa raporty, a config zawiera ustawienia. W core i shared podział odpowiada wspólnym odpowiedzialnościom bibliotecznym.
-
 | Moduł | Definicje i punkty wejścia |
 | --- | --- |
 | [refinement/config.py](refinement/config.py) | `SYMBOLS`, `VARIANTS`, `SEEDS`, `FRESH_SEEDS`, `FRESH_EXPERIMENT`, `SELECTION_SEED`, `WINDOWS_MAX_PATH` |
@@ -16,4 +14,4 @@ Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuj
 | [refinement/workflows/preflight.py](refinement/workflows/preflight.py) | `check_environment`, `preflight` |
 | [refinement/workflows/runner.py](refinement/workflows/runner.py) | `execute`, `run_comparison` |
 
-Testy z katalogu projektu: `.\.venv\Scripts\python.exe -m unittest discover -s tests`. Jednostkowe i integracyjne przypadki są pogrupowane według tych samych obszarów; wspólne fixture znajdują się w tests/support.
+Testy: `tests/unit/` i `tests/integration/`; wspólne dane pomocnicze: `tests/support/`.

@@ -1,4 +1,4 @@
-# Dostrojenie zmienności OHLC v2 — implementacja 2026-11-05
+# Dostrojenie zmienności OHLC v2: implementacja 2026-11-05
 
 Dodano `bridge_volatility`: most Browna i stacjonarny AR(1), bez mieszanki
 ciężkoogonowej. Jawna mapa `VARIANT_MECHANISMS` określa wszystkie sześć wariantów.
@@ -32,8 +32,8 @@ w szczególności baseline. `--dry-run` wykonuje obliczenia, lecz nie zapisuje.
 
 Dla każdej metryki e = |syntetyczna − referencyjna| / skala tolerancji.
 Dla błędów względnych skala = tolerancja × max(|referencja|, 1e-8).
-Wagi priorytetów `abs_ac1`, `window_std_mean`, `window_std_std` wynoszą 3;
-kontroli `abs_q95`, `abs_q99`, `range_mean`, body i obu knotów — 1.
+Wagi priorytetów `abs_ac1`, `window_std_mean`, `window_std_std` wynoszą 3.
+Wagi kontroli `abs_q95`, `abs_q99`, `range_mean`, body i obu knotów wynoszą 1.
 Podstawowy błąd seeda to suma ważonych e² podzielona przez sumę wag.
 
 Dodatkowa kara wynosi 4 × średnia po kontrolach
@@ -94,7 +94,7 @@ na treningu, a nie niezależnym testem rynku.
 - `v2_parameters.py`, `generator_v2.py`, `profile_v2.py`: wariant i audyt.
 - `pipelines/synthetic.py`, `synthetic/comparison.py`: wiązanie wariantu profilu.
 - `synthetic/experiments.py`: identyfikacja profili i diagnostyka porównań.
-- `cli/generate_synthetic.py`, konfiguracja, dokumentacja i instrukcje `.ai`.
+- `cli/generate_synthetic.py`, konfiguracja, dokumentacja.
 - Nowe testy jednostkowe/integracyjne, fixture regresji dawnych wariantów v2;
   dwa istniejące testy rozszerzono o szósty wariant.
 

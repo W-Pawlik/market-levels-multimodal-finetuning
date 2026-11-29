@@ -1,4 +1,4 @@
-# Etykietowanie pilotażu — PowerShell
+# Etykietowanie pilotażu: PowerShell
 
 Wykonuj polecenia z głównego katalogu projektu. Korzystaj z istniejącego środowiska.
 Jeżeli dopiero przygotowujesz środowisko po otrzymaniu paczki, wykonaj
@@ -62,7 +62,7 @@ Nowa paczka (bez nadpisywania istniejącej):
 Get-FileHash handoff/labeling-3-4-new.zip -Algorithm SHA256
 ```
 
-Paczka zawiera kod, testy, konfigurację, dokumentację, instrukcje AI, źródłowy mały
+Paczka zawiera kod, testy, konfigurację, dokumentację, źródłowy mały
 pilotaż i nowe wyniki. Nie zawiera środowiska, cache ani dużej historii danych.
 Nie jest publikowana; licencja MIT dotyczy kodu, zastrzeżenia do danych pozostają
 w `docs/LICENCJA_DANYCH.md`.

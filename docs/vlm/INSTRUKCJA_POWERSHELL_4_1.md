@@ -1,4 +1,4 @@
-# Etap 4.1, część 1 — lokalna diagnostyka VLM
+# Etap 4.1, część 1: lokalna diagnostyka VLM
 
 Polecenia wykonuj z głównego katalogu projektu. Ten interfejs obsługuje
 osiem obrazów validation i jeden krok optymalizatora na czterech przykładach

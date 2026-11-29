@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / calibration / features."""
+"""Cechy rozkładu cen i zmienności używane do kalibracji."""
 from __future__ import annotations
 
 from ..diagnostics import lag1_absolute_correlation

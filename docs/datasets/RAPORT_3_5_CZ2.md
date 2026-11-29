@@ -1,4 +1,4 @@
-# Etap 3.5, część 2 — zatwierdzenie profili i produkcyjny zbiór 800 przykładów
+# Etap 3.5, część 2: zatwierdzenie profili i produkcyjny zbiór 800 przykładów
 
 Wykonanie: 2026-11-07, na podstawie jawnej decyzji autora pracy z tego dnia.
 **Powstał kompletny zbiór 800 przykładów i przeszedł pełną kontrolę po zapisie.**
@@ -268,7 +268,7 @@ etykiet i OHLC. SHA zapewnia integralność, a nie podpis autentyczności.
 ## 12–15. Dokumentacja, odtworzenie i następne decyzje
 
 Uaktualniono README, opis generatora v1/v2, architekturę, format zbioru,
-instrukcję PowerShell, README modułów datasets/charts/labeling i `.ai`.
+instrukcję PowerShell, README modułów datasets/charts/labeling.
 Zachowano historyczne raporty części 1 i dawnych eksperymentów, bez nadawania
 im wstecznie statusu produkcyjnego. Notatka w konfiguracji opisuje zatwierdzony
 stan; parametry eksperymentu pozostają niezmienione.

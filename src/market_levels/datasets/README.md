@@ -4,8 +4,6 @@ Planowanie, budowa, weryfikacja i diagnostyka zbioru.
 
 [Architektura i reguły zależności](../../../docs/ARCHITECTURE.md).
 
-Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuje pliki, reporting składa raporty, a config zawiera ustawienia. W core i shared podział odpowiada wspólnym odpowiedzialnościom bibliotecznym.
-
 | Moduł | Definicje i punkty wejścia |
 | --- | --- |
 | [config.py](config.py) | `load_plan_config`, `synthetic_settings` |
@@ -19,4 +17,4 @@ Domain zawiera obliczenia i modele, workflows koordynuje wykonanie, io obsługuj
 | [workflows/smoke.py](workflows/smoke.py) | `diagnostic_records`, `run_smoke` |
 | [workflows/verification.py](workflows/verification.py) | `verify_smoke`, `verify_dataset` |
 
-Testy z katalogu projektu: `.\.venv\Scripts\python.exe -m unittest discover -s tests`. Jednostkowe i integracyjne przypadki są pogrupowane według tych samych obszarów; wspólne fixture znajdują się w tests/support.
+Testy: `tests/unit/` i `tests/integration/`; wspólne dane pomocnicze: `tests/support/`.

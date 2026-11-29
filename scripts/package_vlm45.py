@@ -48,7 +48,7 @@ def main():
         if include and p.suffix not in ('.safetensors','.pt','.png'):
             assert sha256_file(p)==entry['sha256']
             sources[name]=entry
-    for p in [Path('AGENTS.md'),*Path('.ai').glob('*.md'),Path('README.md')]:
+    for p in [Path('README.md')]:
         sources[p.as_posix()]={'sha256':sha256_file(p),'bytes':p.stat().st_size,'scope':'current documentation'}
     catalogue=[]
     for name in sources:
@@ -116,7 +116,7 @@ Data: 2026-11-11. Wynik: zaliczono kontrole offline.
   Test był odczytywany tylko jako bajty do SHA-256; nie analizowano jego etykiet/OHLC.
 - Brak niezależnie zapisanego liczbowego kodu wyjścia historycznych treningów;
   status stopped, ukończone kroki i manifesty nie zastępują tego dowodu.
-- Bieżące .ai i README uzupełniono o zamknięcie; wcześniejsze zmiany autora zachowano.
+- README uzupełniono o zamknięcie; wcześniejsze zmiany autora zachowano.
   Historyczne raporty i aktywny kod produkcyjny nie były zmieniane w 4.5.
 - Nie wykonywano commit/push/reset/clean/stash. Nie dodawano testów aplikacji:
   zmiana dotyczy dokumentacji i analizy istniejących dowodów.

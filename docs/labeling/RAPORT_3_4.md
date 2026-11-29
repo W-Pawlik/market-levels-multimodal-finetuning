@@ -1,4 +1,4 @@
-# Raport etapu 3.4 — etykietowanie poziomów S/R
+# Raport etapu 3.4: etykietowanie poziomów S/R
 
 Wykonanie: 2026-11-06, Windows, Python 3.13.15, Matplotlib 3.11.2.
 Zaimplementowano i uruchomiono etykietowanie wszystkich **32 istniejących wykresów**
@@ -66,7 +66,7 @@ ekstremów/reakcji są w [raporcie przebiegu](../../results/diagnostics/sr-20261
 Każdy rekord ma pliki o numerze `000`–`031`: `labels/`, `diagnostics/`, `overlays/`.
 Identyfikatory źródłowe i hashe łączą je z oryginałami w `dc-20261106-c/pilot`.
 
-| Liczba poziomów na wykres | Liczba wykresów — wsparcia | Liczba wykresów — opory |
+| Liczba poziomów na wykres | Liczba wykresów (wsparcia) | Liczba wykresów (opory) |
 |---|---:|---:|
 | 0 | 9 | 6 |
 | 1 | 5 | 2 |
@@ -139,6 +139,6 @@ modelu, edycji pracy ani publikacji na GitHubie.
 
 [Instrukcja PowerShell](INSTRUKCJA_POWERSHELL.md) zawiera pełne polecenia.
 Paczka `handoff/labeling-3-4-20261106.zip` zawiera aktualny kod, konfigurację,
-testy, dokumentację i instrukcje AI, źródłowy mały pilotaż oraz wyniki 3.4.
+testy, dokumentację, źródłowy mały pilotaż oraz wyniki 3.4.
 Nie zawiera `.venv`, cache, build, egg-info ani dużych danych historycznych.
 Wewnątrz: `HANDOFF_SHA256.json`, obok: plik `.zip.sha256`.

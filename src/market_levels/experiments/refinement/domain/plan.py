@@ -1,4 +1,4 @@
-"""experiments / refinement / domain / plan."""
+"""Lista zadań porównania wariantów generatora."""
 from __future__ import annotations
 
 from ..config import SEEDS, FRESH_SEEDS

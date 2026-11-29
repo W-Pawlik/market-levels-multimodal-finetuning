@@ -1,4 +1,4 @@
-"""data_processing / synthetic / domain / generation / v1."""
+"""Generator OHLC z reżimami i ruchem ceny wewnątrz świecy."""
 from __future__ import annotations
 
 import math

@@ -1,4 +1,4 @@
-# Ewaluator S/R — PowerShell
+# Ewaluator S/R: PowerShell
 
 Uruchamiaj z głównego katalogu istniejącym interpreterem `.venv`.
 Ewaluacja nie wymaga bibliotek ML ani Matplotlib i nie uruchamia modelu.
@@ -74,11 +74,11 @@ seed, limit odpowiedzi i wersje narzędzi. Dla dostrojonego checkpointu zmieniaj
 się run_id/checkpoint_id/variant, a model_id, wejścia i ustawienia inferencji
 pozostają identyczne. W tej iteracji nie ustalono tych parametrów dla VLM.
 
-Kody wyjścia: 0 — kompletny wynik/kontrola; 2 — brakujące/nieznane/powtórzone
-ID, zmieszane splity lub zewnętrzne błędne rekordy; 1 — inne błędy, niezgodność
-manifestów, źródeł lub kolizja katalogu. Dla kodu 2 szczegóły JSON są na stderr,
+Kody wyjścia: 0 oznacza kompletny wynik lub kontrolę; 2 oznacza brakujące/nieznane/powtórzone
+ID, zmieszane splity lub zewnętrzne błędne rekordy; 1 oznacza inne błędy, niezgodność
+manifestów lub źródeł albo kolizję katalogu. Dla kodu 2 szczegóły JSON są na stderr,
 a wynik kompletny nie powstaje. Niepoprawny `response` modelu nie przerywa
-kompletnego przebiegu — jest oceniany według protokołu i uwzględniony w raporcie.
+kompletnego przebiegu. Jest oceniany według protokołu i uwzględniony w raporcie.
 
 Pliki wyniku: `per_example.jsonl`, `summary.json`, `RAPORT.md`, `protocol.json`,
 `dataset_binding.json`, oryginalne `predictions.jsonl` i `run-input.json`,

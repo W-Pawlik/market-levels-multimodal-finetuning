@@ -1,4 +1,4 @@
-# Raport refaktoryzacji — 2026-11-03
+# Raport refaktoryzacji: 2026-11-03
 
 ## Aktualny stan
 

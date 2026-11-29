@@ -1,1 +1,1 @@
-"""One-step adapter feasibility check; no full-training entry point."""
+"""Dostrajanie QLoRA, checkpointy i diagnostyka treningu."""

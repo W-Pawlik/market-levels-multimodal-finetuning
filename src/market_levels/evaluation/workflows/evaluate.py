@@ -1,4 +1,4 @@
-"""evaluation / workflows / evaluate."""
+"""Ocena zapisanych odpowiedzi i publikacja raportu."""
 from __future__ import annotations
 
 import platform

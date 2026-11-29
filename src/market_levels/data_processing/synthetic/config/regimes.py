@@ -1,4 +1,4 @@
-"""data_processing / synthetic / config / regimes."""
+"""Parametry długości i udziałów reżimów cenowych."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

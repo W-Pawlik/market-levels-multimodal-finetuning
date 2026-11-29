@@ -25,7 +25,7 @@ def run_diagnostics(dataset: Path, predictions: Path, output: Path):
     diagnostic = diagnostic_scores(refs, raw, closes)
     ledger.verify()
     output.mkdir(parents=True, exist_ok=False)
-    report = {'official_label': 'OFICJALNA OCENA sr-eval-v1 — surowe odpowiedzi',
+    report = {'official_label': 'OFICJALNA OCENA sr-eval-v1: surowe odpowiedzi',
               'official': official, 'price_diagnostics': diagnostic,
               'source_predictions': str(predictions), 'predictions_sha256': sha256_file(predictions),
               'dataset_fingerprint': binding['fingerprint']}

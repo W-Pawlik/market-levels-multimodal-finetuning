@@ -23,8 +23,6 @@ Zapis obu raportów jest atomowy na poziomie katalogu, bez nadpisania.
 `+` nowy, `~` zmieniony w tym zadaniu (względem stanu po generatorze).
 
 ```text
-~ .ai/CURRENT_STATE.md
-~ .ai/WORKFLOW.md
 ~ README.md
 ~ configs/experiment.json
 ~ pyproject.toml
