@@ -44,6 +44,10 @@ wyniku oficjalnego. Test nie służył do wyboru adaptera.
 - [Końcowa ewaluacja testowa](docs/vlm/RAPORT_4_6B_KONCOWA_EWALUACJA_TESTOWA.md).
 - [Protokół oceny sr-eval-v1](docs/evaluation/PROTOKOL_3_6.md).
 
+[Opublikowane artefakty eksperymentu](docs/experiments/README.md) zawierają
+konfiguracje, 525 kroków treningu, surowe odpowiedzi i referencje oraz
+weryfikator odtwarzający metryki offline bez GPU i lokalnego zbioru danych.
+
 ## Instalacja i testy
 
 Polecenia wykonuj z katalogu głównego projektu. Pakiet deklaruje Python 3.10+.

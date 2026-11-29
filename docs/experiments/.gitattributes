@@ -1,0 +1,2 @@
+# Preserve original artifact bytes and their SHA-256 across Git checkouts.
+* -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
